@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pauli-ghost-tomography"
+version = "0.1.0"
+description = "Pauli-Krein Ghost Tomography (PK-GHT): zero-backpropagation spectral discovery, symplectic RTS reconstruction, and energy-conserving port-Hamiltonian forecasting of unobserved physical bodies from visible conservation defects."
+authors = [{ name = "Thiago Maceno Rocha Goulart" }]
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "torch>=2.1",
+]
+
+[project.optional-dependencies]
+vision = [
+    "transformers>=4.40",
+]
+mujoco = [
+    "mujoco>=3.1",
+    "matplotlib>=3.7",
+    "pillow>=10.0",
+]
+hardware = [
+    "nonlinear-benchmarks>=0.2",
+]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["pauli_ghost*"]

@@ -1,0 +1,655 @@
+\pdfoutput=1
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[round,authoryear]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\usepackage[skip=6pt]{caption}
+\usepackage{placeins}
+\emergencystretch=1.5em
+\renewcommand{\topfraction}{0.88}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.78}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{assumption}{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Ktilde}{\widetilde{\mathcal{K}}_{\mathrm{HK}}}
+\newcommand{\Pperp}{P_\perp}
+\newcommand{\opnorm}[1]{\left\|#1\right\|_{\mathrm{op}}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sinc}{\operatorname{sinc}}
+
+\title{\textbf{Pauli--Krein Ghost Tomography: Spectral Discovery and Symplectic Reconstruction of Unobserved Hamiltonian Bodies from Visible Conservation Defects}}
+
+\author{
+  Thiago Maceno Rocha Goulart \\
+  \texttt{https://github.com/Tuafo/pauli-ghost-tomography} \\
+  {\small ORCID: \href{https://orcid.org/0009-0003-1050-2012}{0009-0003-1050-2012}}
+}
+
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Discovering unobserved physical degrees of freedom solely from conservation-law defects on visible coordinates---the classical inverse problem exemplified by Pauli's neutrino---requires separating \emph{passive irreversible dissipation} (arbitrarily large viscoelastic or thermal baths) from \emph{coherent unobserved Hamiltonian bodies} (``dark'' degrees of freedom with zero sensors or pixels). Existing physics learners either assume closed Markovian visible dynamics or collapse dark bodies and baths into unidentifiable black-box latent states.
+
+We present \textbf{Pauli--Krein Ghost Tomography (\textsc{PK-GHT})}, a zero-backpropagation operator pipeline grounded in Mori--Zwanzig projection theory and Krein indefinite inner-product spaces, developed step by step from physical first principles. First, an exact \texttt{sinc}-discrete-gradient Volterra resolvent and a \emph{Doubly-Integrated Weak-Form Balance} (2-fold cross-fitted causal IV, lag-1-inclusive Sobolev $H^2$ smoothing, passive damping QP $\diag(\Gamma_v)\ge 0$) extract the causal memory kernel $M_{1:2L}$ without differentiating noisy poses ($125.4\times$ noise attenuation). Second, we prove the \textbf{Pauli--Krein Negative-Index Separation Theorem}: after quotienting static potential shifts via $P_\perp$, any passive Debye bath yields a positive-semidefinite Hankel operator ($\Ktilde^{\mathrm{bath}} \succeq 0$ by Bernstein--Widder), whereas each coherent dark body injects a strictly negative Krein eigenvalue below a split-calibrated null floor $-\tau_{\mathrm{null}}$. Third, minimal-rank SVD-whitened Kung--Pencil realization purifies the bath, initializes an observable multi-mode Rauch--Tung--Striebel symplectic observer (resolving $n_{\mathrm{dark}} > d_v$ and noisy vision), and fits a discrete-gradient \texttt{CoupledDarkSincPHS} model conserving coupled energy to $|\Delta H/H|<10^{-12}$.
+
+Across five empirical pillars---(i) 500-mode Debye-bath counting ($100.0\%$ exact count, $0$ FP vs.\ $14.3\%$ Hankel-SVD; 200-step $R^2=0.9958$, $+103.7$\,pp over visible-only pHS), (ii) 2D real-\texttt{DINOv2-small} 0-pixel video ($\mathrm{AUROC}=1.0000$, $0$ FP, off-camera $R^2=0.9674$), (iii) hidden non-Abelian $S_4/S_5$ catalyst-switched oscillators ($6.00$ probes $= 7.87\times$ fewer than GP-UCB; $R^2=0.9655$), (iv) real 3D MuJoCo occluded video ($0/0/0$-px occlusion, pose $R^2=0.9958$, $\mathrm{AUROC}=1.0000$, off-camera $R^2=0.9827$, ringdown $R^2=0.9805$, $+106.0$\,pp over 1-body pHS) plus a 36-cell phase diagram and full $5/5$-frequency real-\texttt{DINOv2} MuJoCo detuning sweep (mean off-camera $R^2=0.9824$, ringdown $0.9712$, $+121.1$\,pp), and (v) four live physical hardware benchmarks from \texttt{nonlinearbenchmark.\allowbreak org} ($12/12$ gates PASS: Silverbox $\hat{n}_{\mathrm{dark}}=0$, $0.965$\,mV vs.\ MLP $2.651$\,mV; CED $\hat{n}_{\mathrm{dark}}=1$, RMSE $0.1043$/$R^2=0.9425$ vs.\ MLP $0.1338$; full-scale F-16 GVT 100\% hidden wingtip pure-force $a_2$ $R^2=0.7719$, dark+vis $v_2=0.7471$ [$+38.8$\,pp], wing forecast $0.9074$; and EMPS Stribeck stress test $17.08\to 8.59$\,mm vs.\ MLP $9.91$\,mm)---\textsc{PK-GHT} cleanly separates coherent hidden bodies from passive baths while delineating its weak-coupling ($k_{\mathrm{dark}}=0.40$) and discontinuous-friction boundaries.
+\end{abstract}
+
+%======================================================================
+\section{Introduction: Hearing What You Cannot See}
+\label{sec:intro}
+%======================================================================
+
+In December 1930, Wolfgang Pauli proposed an unobserved particle---the neutrino---to explain apparent non-conservation of energy and angular momentum in beta decay rather than abandoning conservation laws \citep{noether1918invariante}. An identical inverse problem appears across modern physics discovery, robotics, and structural monitoring: suppose you can measure only a visible subsystem $(q_v(t), p_v(t))$---or watch raw camera frames of a single visible body---and you notice that its mechanical energy does not stay constant. Two completely different hidden mechanisms can steal energy from the visible coordinates:
+\begin{enumerate}[leftmargin=*,itemsep=2pt,topsep=2pt]
+    \item \textbf{A passive dissipative bath:} hundreds of microscopic thermal, viscoelastic, or frictional modes that absorb energy and slowly bleed it away without ever handing a coherent pulse back.
+    \item \textbf{Coherent unobserved Hamiltonian bodies (``dark'' degrees of freedom):} hidden masses, flexible mechanical couplings, or occluded rigid bodies that carry zero direct sensors and occupy zero pixels in the camera frame, yet store mechanical energy and return it to the visible body as oscillatory beat revivals.
+\end{enumerate}
+How can an observer tell these two worlds apart using visible trajectories alone---without knowing in advance how many dark bodies exist, how large the bath is, or even the pixel-to-meter calibration of a camera?
+
+Conventional data-driven physics learners fail structurally in this open-system regime. Closed-system methods such as Hamiltonian Neural Networks \citep{greydanus2019hamiltonian}, Lagrangian Neural Networks \citep{cranmer2020lagrangian}, Symplectic ODE-Net \citep{zhong2020symplectic}, and sparse symbolic identification \citep{brunton2016discovering} assume that all dynamically relevant coordinates are observed. When coupled to a hidden dark body, they misattribute reversible energy exchange to irreversible damping and miss free-ringdown beat revivals completely. Conversely, classical subspace identification and delay-embedding methods \citep{takens1981detecting,ho1966effective,kung1978identification} inspect the \emph{unsigned} singular values of a Hankel matrix. Because a 500-mode thermal bath produces non-trivial temporal memory even when zero dark bodies exist, unsigned Hankel rank confuses passive relaxation with hidden bodies and triggers pervasive false discoveries.
+
+\paragraph{The Core Physical Insight.}
+When we integrate out unobserved linearizable neighbors via the Mori--Zwanzig projection formalism \citep{zwanzig1961memory,mori1965transport,chorin2000optimal}, their hidden motion leaves a causal \emph{memory echo} $M(\tau) = M_{\mathrm{bath}}(\tau) + M_{\mathrm{dark}}(\tau)$ acting on past visible velocities $\dot{q}_v$. The crucial difference between a bath and a hidden body lives in the \emph{sign} of the symmetric Hankel operator built from $M(\tau)$. Passive viscoelastic relaxation is \emph{completely monotone}---a nonnegative sum of decaying exponentials \citep{bernstein1929fonctions,widder1941laplace}. Every decaying exponential factors into a positive rank-1 outer product, so the bath's Hankel matrix is always positive semidefinite ($\succeq 0$), whether the bath has $3$, $200$, or $500$ modes. By contrast, a hidden coherent body oscillates, and the cosine angle-addition identity splits every damped cosine into a positive outer product \emph{minus} a negative outer product. That minus sign injects an exact \emph{negative eigenvalue} into the indefinite Krein-space Hankel form \citep{bognar1974indefinite,krein1977fortsetzungsprobleme,azizov1989linear}. Counting eigenvalues strictly below a non-parametric, split-calibrated noise floor $-\tau_{\mathrm{null}}$ therefore acts as a sharp spectral witness of hidden conservative matter that ignores arbitrarily large passive baths.
+
+\paragraph{How This Paper Is Organized.}
+We build \textbf{Pauli--Krein Ghost Tomography (\textsc{PK-GHT})} one operator at a time, stating the concrete physical or statistical failure mode each step solves before writing its equation. No gradients are backpropagated through dynamics or pixels: every dynamical and visual operator is closed-form linear algebra, quadratic programming, or dynamic programming.
+
+\paragraph{Contributions.}
+\begin{enumerate}[leftmargin=*,itemsep=2pt,topsep=2pt]
+    \item \textbf{Operator I --- Exact \texttt{sinc}-Volterra and Weak-Form Memory Identification (Section~\ref{sec:op1}):} An exact trigonometric Random Fourier Feature (RFF) \citep{rahimi2007random} discrete gradient satisfies the discrete chain rule to machine precision ($3.31\times 10^{-16}$), while a \emph{Doubly-Integrated Weak-Form Balance} \citep{messenger2021weak} with 2-fold cross-fitted causal instrumental variables, lag-1-inclusive Sobolev $H^2$ smoothing, and an active-set passive damping QP ($\diag(\Gamma_v)\ge 0$) moves all time derivatives onto analytic Hann windows ($125.4\times$ acceleration noise attenuation).
+    \item \textbf{Operator II --- Pauli--Krein Indefinite Hankel Theorem (Section~\ref{sec:op2}):} We prove that after removing static-potential gauge offsets via $P_\perp$, the block-Hankel operator $\Ktilde = P_\perp H_M P_\perp$ has zero negative eigenvalues for arbitrary passive Debye baths and strictly negative Krein eigenvalues for coherent dark bodies, enabling threshold-free counting via split calibration.
+    \item \textbf{Operator III --- Kung Purification, Symplectic RTS Observer, and Energy-Conserving Rollouts (Section~\ref{sec:op3}):} SVD-whitened Kung--Pencil realization \citep{kung1978identification} separates real bath poles from complex dark poles, initializes an observable multi-mode Rauch--Tung--Striebel (RTS) observer \citep{rauch1965maximum} resolving both $n_{\mathrm{dark}} > d_v$ and noisy vision poses, and fits a coercive discrete-gradient \texttt{CoupledDarkSincPHS} model \citep{gonzalez1996time,mclachlan1999geometric,vanderschaft2014port} conserving coupled energy to $|\Delta H/H|<10^{-12}$.
+    \item \textbf{Zero-Backprop \texttt{DINOv2} Visual Tracking and Non-Abelian Active Probing (Section~\ref{sec:vision_crucible}):} Pairing single-pass Early-L3 $\times$ Late-L12 \texttt{DINOv2-small} co-support \citep{oquab2024dinov2,darcet2024vision} with Marchenko--Pastur \citep{marchenko1967distribution} signed whitened FOBI \citep{cardoso1989source} and exact Viterbi tracking \citep{viterbi1967error} discovers 0-pixel occluded bodies from raw $224\times 224$ RGB video. We also handle hidden non-Abelian $S_4/S_5$ catalyst-switched dark Hamiltonians via pole-free Pad\'e $[3/3]$ $PU(b)$ holonomy, $O(L)$ $p$-adic Vladimirov--Sherman--Morrison (VSM) trees \citep{vladimirov1994padic}, and a Wilson-Loop Duhem--Quine crucible.
+    \item \textbf{Five-Pillar Simulation-to-Hardware Validation and Honest Boundaries (Section~\ref{sec:experiments}):} We evaluate \textsc{PK-GHT} across 500-mode multi-physics benchmarks, 2D and real 3D MuJoCo \citep{todorov2012mujoco} occluded video benchmarks with bit-exact 0-pixel occlusion proofs, non-Abelian catalyst switches, a 36-cell off-resonance detuning $\times$ coupling phase diagram plus a $5/5$-frequency real-\texttt{DINOv2} 3D MuJoCo sweep, and four official physical hardware benchmarks from \texttt{nonlinearbenchmark.org} \citep{schoukens2019nonlinear}---Silverbox \citep{wigren2013three}, Coupled Electric Drives \citep{wigren2017coupled}, full-scale F-16 Ground Vibration Test \citep{noel2017f16}, and EMPS \citep{janot2019emps}---mapping both the weak-coupling SNR floor and the discontinuous Stribeck friction boundary.
+\end{enumerate}
+
+%======================================================================
+\section{Physical Setup: Open Port-Hamiltonian Systems and Mori--Zwanzig Memory}
+\label{sec:problem}
+%======================================================================
+
+Before writing any inference operator, we need a clean physical picture of how hidden objects leave footprints on visible motion. Imagine pushing a visible mass $(q_v, p_v) \in \R^{d_v} \times \R^{d_v}$ (unit mass without loss of generality) with a known external force $u(t) \in \R^{d_v}$ through a possibly unknown coordinate gain $B_{\mathrm{in}} \in \R^{d_v\times d_v}$ (for example, when $q_v$ is read out from a camera up to an unknown pixel-to-meter scale). Inside an open mechanical port-Hamiltonian system \citep{vanderschaft2014port}, this visible port is simultaneously tethered to two invisible sectors:
+\begin{itemize}[leftmargin=*,itemsep=2pt,topsep=2pt]
+    \item $N_{\mathrm{bath}}$ \textbf{passive viscoelastic Debye/Maxwell bath modes} $\{w_r(t)\}_{r=1}^{N_{\mathrm{bath}}} \subset \R^{d_v}$ with stiffnesses $C_r \succeq 0$ and relaxation rates $\lambda_r > 0$. Each bath mode relaxes exponentially toward the visible coordinate, $\dot{w}_r = -\lambda_r(w_r - q_v)$, and pulls back with viscoelastic drag $-\sum_{r=1}^{N_{\mathrm{bath}}} C_r(q_v - w_r)$.
+    \item $n_{\mathrm{dark}} \ge 0$ \textbf{unobserved nonlinear Hamiltonian dark bodies} $\{(q_{z,m}, p_{z,m})\}_{m=1}^{n_{\mathrm{dark}}}$ with natural frequencies $\omega_{0,m}$, weak internal damping $2\alpha_m \ge 0$ ($\alpha_m < \Omega_m$), anharmonic restoring potentials $V_{\mathrm{nl},m}(q_{z,m})$ (such as quartic hardening $\frac{1}{4}\beta_{z,m} q_{z,m}^4$), and bilinear spring coupling $\frac{1}{2}\sum_{m=1}^{n_{\mathrm{dark}}} \|k_{d,m}^\top q_v - q_{z,m}\|^2$ (with coupling vectors $k_{d,m} \in \R^{d_v}$).
+\end{itemize}
+Neither the bath coordinates $w_r(t)$ nor the dark coordinates $(q_{z,m}(t), p_{z,m}(t))$ are ever measured.
+
+\paragraph{Why eliminating hidden neighbors creates a memory integral.}
+Suppose the coupled system starts from rest ($q_v(0)=p_v(0)=w_r(0)=q_{z,m}(0)=p_{z,m}(0)=0$). Whenever the visible coordinate moves, it stretches both the bath dashpots and the dark springs; those hidden degrees of freedom then move in response and pull back on the visible mass at later times. Solving the linearizable bath and dark equations by variation of constants and substituting them back into Newton's law for the visible port---an exact finite-dimensional Mori--Zwanzig projection \citep{zwanzig1961memory,mori1965transport}---turns all hidden interactions into a single causal Volterra memory integral over past visible velocities:
+\begin{equation}
+\label{eq:mz_volterra}
+\dot{p}_v(t) = -\nabla H_{v,\mathrm{eff}}(q_v(t)) - \Gamma_v \dot{q}_v(t) - \int_0^t M(t-\tau)\,\dot{q}_v(\tau)\,d\tau + B_{\mathrm{in}} u(t) + \eta_{\mathrm{nl}}(t).
+\end{equation}
+Here $H_{v,\mathrm{eff}}(q_v) = H_v(q_v) + \frac{1}{2}q_v^\top M_0^{\mathrm{dark}} q_v$ absorbs the instantaneous adiabatic stiffness $M_0^{\mathrm{dark}} = \sum_{m=1}^{n_{\mathrm{dark}}} k_{d,m}k_{d,m}^\top / \Omega_m^2$, $\Gamma_v \succeq 0$ is visible Markovian damping, and $\eta_{\mathrm{nl}}(t)$ collects higher-order dark anharmonicities (small during moderate probing bursts and later learned nonlinearly in Operator~III). Most importantly, the causal memory kernel splits additively into a passive bath piece and a coherent dark piece:
+\begin{align}
+M(\tau) &= M_{\mathrm{bath}}(\tau) + M_{\mathrm{dark}}(\tau), \nonumber \\
+M_{\mathrm{bath}}(\tau) &= \sum_{r=1}^{N_{\mathrm{bath}}} C_r e^{-\lambda_r \tau}, \qquad
+M_{\mathrm{dark}}(\tau) = \sum_{m=1}^{n_{\mathrm{dark}}} \frac{k_{d,m}k_{d,m}^\top}{\Omega_m^2}\, e^{-\alpha_m \tau}\!\left(\cos(\omega_m \tau) + \frac{\alpha_m}{\omega_m}\sin(\omega_m \tau)\right),
+\label{eq:kernel_decomp}
+\end{align}
+with $\Omega_m = \sqrt{\omega_m^2 + \alpha_m^2}$. Notice the stark physical contrast inside Eq.~\eqref{eq:kernel_decomp}: a passive bath only \emph{forgets} (a monotone sum of decaying exponentials), whereas a hidden Hamiltonian body \emph{rings} (an oscillating cosine that changes sign as stored energy swings back into the visible port).
+
+In the scalar coupling case with visible stiffness $k_v$, dark natural frequency $\omega_{\mathrm{dark}}$, and coupling stiffness $k_{\mathrm{dark}}$, the zero-lag coherent memory amplitude is
+\begin{equation}
+\label{eq:adark}
+A_{\mathrm{dark}} = \frac{k_{\mathrm{dark}}^2}{\omega_{\mathrm{dark}}^2 + k_{\mathrm{dark}}}.
+\end{equation}
+Equation~\eqref{eq:adark} gives a direct physical rule of thumb for observability: stronger coupling $k_{\mathrm{dark}}$ boosts the dark echo quadratically, while stiffer off-resonance detuning $r_\omega = \omega_{\mathrm{dark}} / \omega_{\mathrm{vis}} \gg 1$ shrinks $A_{\mathrm{dark}}$ as $\omega_{\mathrm{dark}}^{-2}$. We will later verify this exact scaling law across a 36-cell phase diagram and a 5-frequency 3D MuJoCo sweep.
+
+\paragraph{Discovery Objectives.}
+Given only visible trajectories $\{(q_v(t_k), p_v(t_k), u(t_k))\}$ (or noisy uncalibrated visual poses $\hat{q}_v(t_k)$ extracted blindly from raw RGB video), we aim to: (1) count $n_{\mathrm{dark}}$ exactly with zero false positives when $n_{\mathrm{dark}}=0$ despite $N_{\mathrm{bath}} \in [200,500]$ bath modes and adversarial visual distractors; (2) reconstruct the unobserved trajectories $\hat{q}_{z,m}(t)$ up to unobservable modal gauge; and (3) fit a coupled nonlinear port-Hamiltonian world model that accurately forecasts held-out 100--200 step free-ringdown beat revivals.
+
+%======================================================================
+\section{Building Pauli--Krein Ghost Tomography Step by Step}
+\label{sec:method}
+%======================================================================
+
+\textsc{PK-GHT} solves the inverse problem in three sequential closed-form stages (Figure~\ref{fig:pipeline}), optionally fronted by an unsupervised \texttt{DINOv2} visual pose extractor for raw RGB video and paired with a non-Abelian holonomy module when the hidden body undergoes discrete regime switches. Every conceptual step maps directly to a compact Python module in \texttt{pauli\_ghost/} (Table~\ref{tab:accounting}).
+
+\begin{figure}[t]
+\centering
+\small
+\fbox{\parbox{0.94\linewidth}{
+\centering
+\textbf{Input Observation Stream} \\
+{\footnotesize Direct visible sensors $(q_v, p_v, u)$ \quad OR \quad Raw $224\times 224$ RGB video $\xrightarrow{\text{frozen \texttt{DINOv2} L3}\times\text{L12 + MP-FOBI + Viterbi}}$ noisy poses $\hat{q}_v(t)$} \\[3pt]
+$\downarrow$ \\[2pt]
+\textbf{Operator I: Causal Memory Extraction (Zero Finite Differences on Noisy Poses)} \\
+{\footnotesize Strong-form exact \texttt{sinc}-RFF Volterra resolvent ($3.31\times 10^{-16}$ chain rule) \quad OR \quad Doubly-Integrated Weak-Form Balance (Hann $W=20$ SBP, $125.4\times$ noise attenuation + 2-fold causal IV + lag-1 $H^2$ Sobolev + passive QP $\diag(\Gamma_v)\ge 0$) $\to$ Split kernels $M^{(1)}, M^{(2)}$} \\[3pt]
+$\downarrow$ \\[2pt]
+\textbf{Operator II: Pauli--Krein Indefinite Hankel Certification} \\
+{\footnotesize FTC static-gauge projection $\Ktilde = \frac{1}{2}P_\perp(H_{M^{(1)}}+H_{M^{(2)}})P_\perp$; passive baths satisfy $\Ktilde^{\mathrm{bath}}\succeq 0$ (Bernstein--Widder) $\to$ count $\hat{n}_{\mathrm{dark}} = \#\{\lambda_i(\Ktilde) < -\tau_{\mathrm{null}}\}$ with $\tau_{\mathrm{null}} = \frac{c_\alpha}{2}\opnorm{\Ktilde^{(1)}-\Ktilde^{(2)}}$} \\[3pt]
+$\downarrow$ \\[2pt]
+\textbf{Operator III: Kung Purification, Symplectic RTS Observer \& Energy-Conserving Rollout} \\
+{\footnotesize SVD-whitened Kung--Pencil separates real bath poles from complex dark poles $\to$ multi-mode fixed-interval RTS Kalman smoother reconstructs hidden $\hat{q}_z(t)$ (resolving $n_{\mathrm{dark}}>d_v$ and noisy vision) $\to$ active-set coercive \texttt{CoupledDarkSincPHS} ($|\Delta H/H|<10^{-12}$)} \\[3pt]
+$\downarrow$ \\[2pt]
+\textbf{Optional Extension: Non-Abelian Catalyst-Switched Dark Sheets} \\
+{\footnotesize Pole-free Pad\'e $[3/3]$ $PU(b)$ holonomy + $O(L)$ $p$-adic VSM tree + Wilson-Loop Duhem--Quine active probing crucible}
+}}
+\caption{End-to-end \textbf{Pauli--Krein Ghost Tomography (\textsc{PK-GHT})} pipeline. Zero gradients are backpropagated through dynamics or camera pixels: each operator addresses one concrete statistical or physical obstruction using closed-form linear algebra, convex QP, or exact dynamic programming.}
+\label{fig:pipeline}
+\end{figure}
+
+%----------------------------------------------------------------------
+\subsection{Operator I: Exact \texttt{sinc}-Volterra and Doubly-Integrated Weak-Form Balance}
+\label{sec:op1}
+%----------------------------------------------------------------------
+
+\paragraph{Problem 1: Discretization energy drift mimics a ghost.}
+Before we can treat a residual in Newton's law as evidence of an unseen body, our discrete representation of the \emph{visible} conservative force $-\nabla H_v(q_v)$ must conserve energy exactly across finite time steps $\Delta t$. If a discrete step leaks $O(\Delta t^2)$ energy on a nonlinear oscillator, that artificial error looks indistinguishable from a memory defect.
+
+\paragraph{Solution: Exact \texttt{sinc} RFF Discrete Gradient.}
+We parameterize the anharmonic visible potential using trigonometric Random Fourier Features \citep{rahimi2007random}: $H_w(q) = \sum_{a=1}^P w_a \phi_a(q)$ with $\phi_a(q) = \sqrt{2/P}\cos(\omega_a^\top q + b_a)$. Between consecutive states $q_0, q_1 \in \R^{d_v}$ with midpoint $\bar{q} = \frac{1}{2}(q_0 + q_1)$ and step $\Delta q = q_1 - q_0$, the elementary identity $\cos(\theta_1)-\cos(\theta_0) = -2\sin(\bar{\theta})\sin(\Delta\theta/2)$ gives the closed-form discrete gradient \citep{gonzalez1996time,mclachlan1999geometric}:
+\begin{equation}
+\label{eq:sinc_grad}
+D_{\phi_a}(q_0, q_1) = -\sqrt{\frac{2}{P}}\,\sin(\omega_a^\top \bar{q} + b_a)\,\sinc\!\left(\frac{\omega_a^\top \Delta q}{2}\right)\omega_a,
+\end{equation}
+where $\sinc(x) \coloneqq \sin(x)/x$. By construction, the discrete chain rule $\bigl(D_\phi(q_0, q_1)^\top w\bigr)^\top \Delta q \equiv H_w(q_1) - H_w(q_0)$ holds algebraically for arbitrarily large steps $\Delta q$---to floating-point machine precision ($\le 3.31\times 10^{-16}$ across our tests). When low-noise canonical coordinates $(q_v, p_v)$ are observed on rest-quenched trajectories of horizon $T_l \le 2L+1$, the discrete causal convolution $\sum_{\ell=1}^{\min(k,2L)} M_\ell v_{k-\ell}\Delta t$ suffers zero tail-truncation error. Solving one ridge-regularized Cholesky system with a lag-1-decoupled Sobolev $H^2$ smoothness penalty $\lambda_{d2}\sum_{\ell=2}^{2L-2}\|M_{\ell+1}-2M_\ell+M_{\ell-1}\|_F^2$ recovers $M_{1:2L}$ in closed form.
+
+\paragraph{Problem 2: Differentiating noisy visual poses explodes by $\sim 1.5\times 10^5$.}
+What if we do not have clean velocity sensors, and instead observe only noisy uncalibrated poses $\hat{q}_v(t_k) = \alpha q_v(t_k) + c + \varepsilon_k$ ($\sigma_q \approx 0.01\text{--}0.06$) extracted from camera video? Taking second finite differences $\ddot{q}_v \approx (q_{k+1}-2q_k+q_{k-1})/\Delta t^2$ multiplies the noise variance by $6/\Delta t^4$---over $1.5\times 10^5$ at $\Delta t = 0.08$\,s---completely burying any memory kernel.
+
+\paragraph{Solution: Doubly-Integrated Weak-Form Balance with Causal IV and Passive QP.}
+Instead of differentiating noisy data, we integrate the differential equation against a smooth compactly-supported Hann test window $\psi \in \R^{W+1}$ ($\psi_0=\psi_1=\psi_{W-1}=\psi_W=0$, $W=20$) following Galerkin weak-form identification \citep{messenger2021weak}, and apply \emph{exact discrete summation by parts twice}:
+\begin{align}
+\sum_{j=2}^{W-2} \psi_j \frac{q_{m+j+1}-2q_{m+j}+q_{m+j-1}}{\Delta t^2} &= \sum_{r=1}^{W-1} (\ddot{\psi})_r\, q_{m+r}, \label{eq:sbp2} \\
+\sum_{j=2}^{W-2} \psi_j \frac{q_{m+j+1}-q_{m+j-1}}{2\Delta t} &= -\sum_{r=1}^{W-1} (\dot{\psi})_r\, q_{m+r}, \label{eq:sbp1}
+\end{align}
+with zero boundary terms. Every derivative moves off $\hat{q}_v$ and onto the analytic window weights $(\dot{\psi}, \ddot{\psi})$. For $W=20$, this cuts acceleration noise amplitude by a factor of $\sqrt{(6/\Delta t^4)/\|\ddot{\psi}\|_2^2} = 125.4\times$ without distorting the dark-body passband. (For continuous physical hardware streams that do not reset to rest, \texttt{fit\_\allowbreak sliding\_\allowbreak weak\_\allowbreak form\_\allowbreak volterra} applies an analytic $C^4$ window in sliding fashion.)
+
+Three subtle statistical traps remain in weak-form regression, and we eliminate each explicitly:
+\begin{enumerate}[leftmargin=*,itemsep=2pt,topsep=2pt]
+    \item \emph{Errors-in-variables bias:} Overlapping windows correlate measurement noise $\varepsilon$ inside both the regressors $X(\hat{q}_v)$ and targets $y(\hat{q}_v)$. We construct strictly causal 2-fold cross-fitted Wiener--Volterra instrumental variables $\hat{Q}_{\mathrm{iv}}(U)$ (linear plus compact cubic causal convolutions of the known control $U$) so $\varepsilon_e \perp \hat{Q}_{\mathrm{iv},e}$ in finite samples, yielding symmetric positive-semidefinite IV normal equations $(Z^\top Z + R_{\mathrm{Sob}})\theta = Z^\top y(\hat{q}_v)$ with $Z = X(\hat{Q}_{\mathrm{iv}})$.
+    \item \emph{Scale invariance and lag-1 fake-inertia collinearity:} We estimate the unknown visual input gain $B_{\mathrm{in}}$ jointly while scaling regularization by $\operatorname{Var}(\hat{q}_v)\cdot (E/24)$ so $M_{1:2L}$ is invariant to arbitrary camera scale $\alpha$, and extend the $H^2$ Sobolev penalty all the way to lag $\ell=1$ to break the continuous weak-form collinearity $M_1\Delta t(v_{k-1}-v_k) \approx -M_1\Delta t^2 a_k$.
+    \item \emph{Unphysical negative damping:} An unconstrained solve can trade noisy memory tails for negative visible damping ($\Gamma_v < 0$). We finish with an exact active-set quadratic program enforcing physical passivity $\diag(\Gamma_v) \ge 0$.
+\end{enumerate}
+
+\noindent\textit{Why this matters in practice.} Operator~I hands Operator~II an uncorrupted, scale-invariant causal memory kernel $M_{1:2L}$ even when raw poses come from noisy $224\times 224$ video frames and never undergo finite-difference differentiation.
+
+%----------------------------------------------------------------------
+\subsection{Operator II: The Pauli--Krein Indefinite Hankel Theorem}
+\label{sec:op2}
+%----------------------------------------------------------------------
+
+\paragraph{Why unsigned Hankel-SVD gets fooled by thermal baths.}
+Suppose Operator~I returns a clean memory kernel $M_{1:2L}$. Classical system identification (Ho--Kalman / Kung SVD) forms a block-Hankel matrix $H_M$ and counts its large singular values. Why does that fail here? Because singular values are always non-negative ($|\lambda_i|$): they measure \emph{how much} memory exists, not \emph{what kind} of memory it is. A 500-mode viscoelastic bath produces a multi-exponential memory curve with 2--4 large positive eigenvalues even when zero dark bodies exist, fooling unsigned Hankel-SVD into hallucinating hidden masses on every bath-only trial.
+
+\paragraph{The sign trick: Bernstein--Widder positivity vs.\ Krein negativity.}
+Look again at the two halves of Eq.~\eqref{eq:kernel_decomp} when evaluated at Hankel lag $i+j+\ell_0$. For any passive bath mode $r$, the exponential splits symmetrically:
+\[
+e^{-\lambda_r (i+j+\ell_0)\Delta t} = \underbrace{e^{-\lambda_r (i+\ell_0/2)\Delta t}}_{(v_r)_i} \cdot \underbrace{e^{-\lambda_r (j+\ell_0/2)\Delta t}}_{(v_r)_j}.
+\]
+Thus $H_{M_{\mathrm{bath}}} = \sum_r (v_r v_r^\top) \otimes C_r$ is a sum of positive-semidefinite outer products---its eigenvalues can \emph{never} go negative, no matter whether $N_{\mathrm{bath}} = 1$ or $N_{\mathrm{bath}} = 10{,}000$. By contrast, for a hidden oscillating body, the angle-addition identity $\cos(A+B) = \cos A \cos B - \sin A \sin B$ splits the damped cosine into $c c^\top - s s^\top$: one positive rank-1 term \emph{minus} one negative rank-1 term. That minus sign opens a strictly negative eigenvalue in the Krein indefinite spectrum!
+
+To make this immune to small static stiffness errors (which add a constant offset $M_{\mathrm{const}}$ to $M_\ell$), we split the probe episodes into two independent halves producing kernels $M^{(1)}, M^{(2)} \in \R^{2L \times d_v \times d_v}$, build symmetric block-Hankel matrices $(H_{M^{(s)}})_{ij} = \frac{1}{2}\bigl(M^{(s)}_{i+j+\ell_0} + (M^{(s)}_{i+j+\ell_0})^\top\bigr)$ for $0 \le i,j < H$ with $\ell_0 = 2$ (skipping lag~1 to drop zero-order-hold Markov bias) and $H = \lfloor (2L - (\ell_0-1))/2 \rfloor$, and project out constant offsets via the Fundamental-Theorem-of-Calculus (FTC) gauge projector $P_\perp = \bigl(I_H - \frac{1}{H}\mathbf{1}_H\mathbf{1}_H^\top\bigr)\otimes I_{d_v}$:
+\begin{align}
+\Ktilde^{(s)} &= P_\perp H_{M^{(s)}} P_\perp \quad (s \in \{1,2\}), \nonumber \\
+\Ktilde &= \frac{1}{2}\!\left(\Ktilde^{(1)} + \Ktilde^{(2)}\right), \qquad
+\tau_{\mathrm{null}} = \frac{c_\alpha}{2}\opnorm{\Ktilde^{(1)} - \Ktilde^{(2)}}.
+\label{eq:pk_operator}
+\end{align}
+
+\begin{theorem}[Pauli--Krein Negative-Index Separation Theorem]
+\label{thm:pauli_krein}
+Let $M(\tau) = M_{\mathrm{bath}}(\tau) + M_{\mathrm{dark}}(\tau) + M_{\mathrm{const}}$ be a sampled Mori--Zwanzig kernel as in Eq.~\eqref{eq:kernel_decomp} with symmetric constant offset $M_{\mathrm{const}}$. Let $\kappa_-(A) \coloneqq \#\{\lambda_i(A) < 0\}$ denote the negative inertia index (Krein negative index \citep{bognar1974indefinite,azizov1989linear}) of a symmetric matrix $A$.
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt,topsep=2pt]
+    \item \textbf{Static Gauge Annihilation:} $P_\perp H_{M_{\mathrm{const}}} P_\perp = 0$ identically.
+    \item \textbf{Arbitrary Passive Bath Positivity (Bernstein--Widder):} For any $N_{\mathrm{bath}} \ge 1$ passive viscoelastic bath modes ($C_r \succeq 0$, $\lambda_r > 0$), $\Ktilde^{\mathrm{bath}} = P_\perp H_{M_{\mathrm{bath}}} P_\perp \succeq 0$, hence $\kappa_-(\Ktilde^{\mathrm{bath}}) = 0$.
+    \item \textbf{Coherent Dark-Mode Negative Index:} Each unobserved conservative ($\alpha_m = 0$) or underdamped ($\omega_m > 0$, $\omega_m\Delta t \in (0,\pi)$) dark mode generates a rank-2 block-Hankel contribution $H_{M_{\mathrm{dark},m}}$ with exact signature $(1,1)$ whenever the half-lag cosine and sine vectors are linearly independent. Consequently, a single dark mode alone has $\kappa_-(\Ktilde^{\mathrm{dark},m}) = 1$ (provided the projected sine mode is nonzero, which holds for $H\omega_m\Delta t > \pi$), and $n_{\mathrm{dark}}$ spectrally resolved dark modes induce strictly negative eigenvalues separating $\Ktilde$ from the PSD bath cone.
+    \item \textbf{Split-Calibrated Certification:} Under independent zero-mean split estimation noise $\Delta K = \frac{1}{2}(\Ktilde^{(1)} - \Ktilde^{(2)})$ satisfying $\opnorm{\frac{1}{2}(\Ktilde^{(1)}+\Ktilde^{(2)}) - \Ktilde^{\star}} < \tau_{\mathrm{null}}$, Weyl's eigenvalue inequality guarantees zero false positives when $n_{\mathrm{dark}}=0$ ($\hat{n}_{\mathrm{dark}} \coloneqq \#\{\lambda_i(\Ktilde) < -\tau_{\mathrm{null}}\} = 0$) and certifies every dark mode whose negative Krein eigenvalue satisfies $-\lambda_i(\Ktilde^\star) > 2\tau_{\mathrm{null}}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{(a)} $H_{M_{\mathrm{const}}} = (\mathbf{1}_H\mathbf{1}_H^\top) \otimes M_{\mathrm{const}}$ lies identically in $\ker(P_\perp)$ since $(I_H - \frac{1}{H}\mathbf{1}_H\mathbf{1}_H^\top)\mathbf{1}_H = 0$.
+
+\emph{(b)} For each bath mode $r$ with $C_r \succeq 0$ and $\lambda_r > 0$, define the exponential decay vector $v_r \in \R^H$ by $(v_r)_i = e^{-\lambda_r(i + \ell_0/2)\Delta t}$. Then $e^{-\lambda_r(i+j+\ell_0)\Delta t} = (v_r)_i(v_r)_j$, so $H_{M_{\mathrm{bath}}} = \sum_{r=1}^{N_{\mathrm{bath}}} (v_r v_r^\top) \otimes C_r$. Because the Kronecker product of PSD matrices is PSD and congruence by $P_\perp$ preserves positive semidefiniteness, $\Ktilde^{\mathrm{bath}} = \sum_{r=1}^{N_{\mathrm{bath}}} (P_\perp^{(1)} v_r v_r^\top P_\perp^{(1)}) \otimes C_r \succeq 0$, giving $\kappa_-(\Ktilde^{\mathrm{bath}}) = 0$ independently of $N_{\mathrm{bath}}$.
+
+\emph{(c)} Consider one underdamped dark mode with $\alpha_m \ge 0$, $\omega_m > 0$, rank-1 stiffness $S_m = k_{d,m}k_{d,m}^\top / \Omega_m^2 \succeq 0$, and phase angle $\varphi_m = \arctan(\alpha_m/\omega_m) \in [0,\pi/2)$. Its kernel entry at lag $i+j+\ell_0$ equals $\sec\varphi_m\, e^{-\alpha_m(i+j+\ell_0)\Delta t}\cos\bigl(\omega_m(i+j+\ell_0)\Delta t - \varphi_m\bigr) S_m$. Defining $c, s \in \R^H$ by $c_i = e^{-\alpha_m(i+\ell_0/2)\Delta t}\cos\bigl(\omega_m(i+\ell_0/2)\Delta t - \varphi_m/2\bigr)$ and $s_i = e^{-\alpha_m(i+\ell_0/2)\Delta t}\sin\bigl(\omega_m(i+\ell_0/2)\Delta t - \varphi_m/2\bigr)$, the angle-addition identity $\cos(A+B) = \cos A \cos B - \sin A \sin B$ yields the exact Krein indefinite factorization:
+\begin{equation}
+\label{eq:krein_split}
+H_{M_{\mathrm{dark},m}} = \sec\varphi_m\,\bigl(c c^\top - s s^\top\bigr) \otimes S_m.
+\end{equation}
+Whenever $P_\perp^{(1)} c$ and $P_\perp^{(1)} s$ are linearly independent (guaranteed whenever $\omega_m\Delta t \in (0,\pi)$ and $H\ge 3$), Sylvester's law of inertia implies that $P_\perp H_{M_{\mathrm{dark},m}} P_\perp$ has exact signature $(1,1)$---one positive and one strictly negative eigenvalue along $\mathrm{span}(P_\perp^{(1)} s) \otimes k_{d,m}$. For $n_{\mathrm{dark}}$ modes whose projected sine directions span an $n_{\mathrm{dark}}$-dimensional subspace with positive coupling energy, restricting the quadratic form to the orthogonal complement of the positive bath and cosine directions (or applying Cauchy interlacing when modes are spectrally resolved across the window $H\Delta t$) yields $n_{\mathrm{dark}}$ negative Krein directions.
+
+\emph{(d)} Let $E = \Ktilde - \Ktilde^\star$. By Weyl's inequality, $|\lambda_i(\Ktilde) - \lambda_i(\Ktilde^\star)| \le \opnorm{E}$. When $n_{\mathrm{dark}}=0$, $\lambda_{\min}(\Ktilde^\star) \ge 0$, so $\opnorm{E} < \tau_{\mathrm{null}}$ implies $\lambda_{\min}(\Ktilde) > -\tau_{\mathrm{null}}$ and hence $\hat{n}_{\mathrm{dark}}=0$. Conversely, any true dark mode with $\lambda_i(\Ktilde^\star) < -2\tau_{\mathrm{null}}$ satisfies $\lambda_i(\Ktilde) < -\tau_{\mathrm{null}}$.
+\end{proof}
+
+We also report the dimensionless certification score $S_{\mathrm{dark}} \coloneqq -\lambda_{\min}(\Ktilde)/\tau_{\mathrm{null}}$, where $S_{\mathrm{dark}} > 1$ certifies $\hat{n}_{\mathrm{dark}} \ge 1$.
+
+\noindent\textit{Why this matters in practice.} Because the null floor $\tau_{\mathrm{null}}$ is calibrated directly from the empirical difference between two independent splits, \textsc{PK-GHT} needs no hand-tuned SNR threshold per physical system and refuses to hallucinate hidden bodies when $n_{\mathrm{dark}}=0$ or when coupling drops below the physical noise floor.
+
+%----------------------------------------------------------------------
+\subsection{Operator III: Kung Purification, RTS Observer, and Coupled Dynamics}
+\label{sec:op3}
+%----------------------------------------------------------------------
+
+\paragraph{Problem: Counting hidden bodies is only half the battle.}
+Once Operator~II certifies $\hat{n}_{\mathrm{dark}} \ge 1$, we still need to (i) separate the passive bath poles from the coherent dark poles, (ii) reconstruct the unobserved trajectories $\hat{q}_z(t)$ in time, and (iii) learn a coupled nonlinear port-Hamiltonian predictor that conserves energy on long free-ringdown forecasts. Naive algebraic force inversion ($\hat{q}_z = K_d^+ y_{\mathrm{dark}}$) breaks in two important settings: when $n_{\mathrm{dark}} > d_v$ (more hidden bodies than visible sensors makes $K_d$ wide and underdetermined at any single time step), and when raw visual poses are noisy (forming $y_{\mathrm{dark}}$ would re-introduce exploding finite-difference accelerations).
+
+\paragraph{Step 3A: Minimal-Rank SVD-Whitened Kung--Pencil Realization.}
+We form shifted block-Hankel matrices $H_0$ (lag offset~1) and $H_1$ (lag offset~2) from the split-averaged kernel $\bar{M}$, take the truncated SVD $H_0 \approx U_r \Sigma_r V_r^\top$ with realization rank
+\begin{equation}
+\label{eq:kung_rank}
+r = \operatorname{clip}\!\bigl(\max(r_{\mathrm{sv}}, 2\hat{n}_{\mathrm{dark}}+3),\, 1,\, \min(\dim H_0, r_{\max})\bigr),
+\end{equation}
+where $r_{\max}=20$ on low-noise strong-form kernels while $r_{\max}=2\hat{n}_{\mathrm{dark}}+2$ caps the realization order on noisy visual kernels to prevent noise pole splitting, and diagonalize the whitened shift operator $A_{\mathrm{HK}} = \Sigma_r^{-1/2} U_r^\top H_1 V_r \Sigma_r^{-1/2}$ \citep{kung1978identification}. Eigenvalues on the real interval $(0,1)$ with $|\operatorname{Im}(z)| \le 0.035$ isolate the overdamped bath modes (whose symmetric residues are projected onto the PSD cone to guarantee passive stability), while the top $\hat{n}_{\mathrm{dark}}$ complex-conjugate pole pairs $z_m = e^{(-\alpha_m \pm i\omega_m)\Delta t}$ identify each hidden body's frequency, damping, and unit-mass coupling vector $k_{d,m}$ via the leading eigenpair of its zero-lag stiffness block $M_{0,m}$.
+
+\paragraph{Step 3B: Kung Multi-Mode Symplectic RTS Observer.}
+When $n_{\mathrm{dark}} \le d_v$ and clean $(q_v, p_v)$ are available, algebraic inversion of the bath-purified dark force residual
+\[
+y_{\mathrm{dark}} = \frac{\Delta p_v}{\Delta t} - u - f_{\mathrm{vis}} + f_{\mathrm{bath}} + M_0^{\mathrm{dark}}\bar{q}_v
+\]
+immediately yields $\hat{q}_z = K_d^+ y_{\mathrm{dark}}$. To resolve both the rank bottleneck $n_{\mathrm{dark}} > d_v$ and noisy pixel poses, we convert the Kung poles into an exact discrete-time linear-Gaussian state-space model $(F, G, C)$ via matrix exponential discretization and invert it with a vectorized fixed-interval Rauch--Tung--Striebel (RTS) Kalman smoother \citep{rauch1965maximum}:
+\begin{itemize}[leftmargin=*,itemsep=2pt,topsep=2pt]
+    \item \emph{Underdetermined multi-body regime ($n_{\mathrm{dark}} > d_v$):} Even if $2$ dark bodies pull on a single 1D visible port, their $2n_{\mathrm{dark}}$-D state-space model observing $y_{\mathrm{dark}}(t)$ is fully observable whenever their natural frequencies $\Omega_m$ are distinct, so the RTS smoother separates all hidden trajectories across time.
+    \item \emph{Noisy vision regime:} We build the augmented $(2d_v + 2n_{\mathrm{dark}} + r_b d_v)$-D Visible+Bath+Dark state-space model observing \emph{only raw visual poses $\hat{q}_v(t)$} (zero finite-difference derivatives!), running an iterated RTS smoother with 3-step train-only EM refinement that alternates between smoothing states and updating the visual input gain $B_{\mathrm{in}}$ and nonlinear dark quartic stiffness $\beta_z$ from \texttt{CoupledDarkSincPHS}.
+\end{itemize}
+
+\paragraph{Step 3C: Energy-Conserving \texttt{CoupledDarkSincPHS}.}
+Using the reconstructed blind dark trajectories $\hat{q}_z$, we fit coupled nonlinear visible and dark Hamiltonians via Window-$W$ Weak-Integral \texttt{sinc}-Symplectic Balance ($W=6$). Rather than post-hoc parameter clamping (which breaks collinear RFF and polynomial terms), we solve an exact \emph{active-set box-constrained ridge QP} enforcing positive restoring stiffness ($K_v, K_z \ge 0.05$), confining quartic potentials ($\beta_v, \beta_z \ge 0$), and passive dissipation ($\Gamma_v, \Gamma_z \ge 0$), followed by Schur-complement projection $\sum_m k_{vz,m} k_{zv,m} / K_{z,m} \le 0.92 K_v$ so the coupled quadratic energy is strictly coercive. During rollout, a Picard fixed-point discrete-gradient integrator evaluates exact \texttt{sinc} gradients $D_\phi(q_k, q_{k+1})$ and exact quartic discrete gradients $\frac{1}{4}(q_k^2 + q_{k+1}^2)(q_k + q_{k+1})$.
+
+\begin{proposition}[Exact Discrete Energy Conservation]
+\label{prop:energy}
+For $d_v=1$ in the undamped conservative limit ($\Gamma_v = \Gamma_z = 0$, $M_{\mathrm{bath}} = 0$, $u = 0$), defining the gauge-consistent modal mass $m_{z,m} = k_{vz,m}/k_{zv,m} > 0$, the discrete-gradient rollout of \texttt{CoupledDarkSincPHS} satisfies
+\begin{equation}
+\label{eq:exact_energy}
+H(q_{k+1}, p_{k+1}, q_{z,k+1}, p_{z,k+1}) = H(q_k, p_k, q_{z,k}, p_{z,k})
+\end{equation}
+to Picard convergence tolerance ($< 10^{-12}$ empirically) for arbitrary dark coordinate scaling.
+\end{proposition}
+
+\noindent\textit{Why this matters in practice.} Combining Kung pole separation with RTS smoothing and coercive discrete-gradient integration lets \textsc{PK-GHT} forecast 100--200 step nonlinear beat revivals without energy blow-up, even when fitted on noisy video poses or multiple hidden bodies behind a single 1D sensor.
+
+%----------------------------------------------------------------------
+\subsection{Extensions: Zero-Backprop \texttt{DINOv2} Visual Tracking and Non-Abelian Catalyst Switches}
+\label{sec:vision_crucible}
+%----------------------------------------------------------------------
+
+\paragraph{Unsupervised Early-L3 $\times$ Late-L12 \texttt{DINOv2} Co-Support Tracking.}
+When raw $224\times 224$ RGB video is the only sensor, we need a pose extractor that uses \emph{zero pixel backpropagation and zero segmentation masks}. Frozen \texttt{facebook/dinov2-small} \citep{oquab2024dinov2} produces rich $[256, 384]$ patch tokens, but deep ViT layers suffer from two well-known geometric artifacts: global self-attention spatial halos around moving objects and high-norm background register/artifact patches \citep{darcet2024vision}. Shallow Layer~3, by contrast, stays tightly localized on object edges but carries less semantic invariance. In one forward pass, we extract both Late-L12 (\texttt{last\_\allowbreak hidden\_\allowbreak state}) and Early-L3 (parameter-free \texttt{LayerNorm}) streams. For each stream, a 2-fold cross-fitted control-response metric combines linear/quadratic causal control jets, 10-basis Legendre--Fourier spatial moments, and Fisher-whitened second-difference Cartan--Casimir matrices, selecting causal foreground channels via a Marchenko--Pastur bulk-ratio and reflection-null-edge threshold \citep{marchenko1967distribution}. Equal-variance signed whitened Fourth-Order Blind Identification (FOBI) \citep{cardoso1989source} with $99.5\%$ quantile spike clamping isolates foreground channels; 2-pass self-excluded temporal-median background subtraction eliminates home-patch absorption; Graph-Laplacian halo deconvolution and zero-phase $5\times 5$ temporal-transport coherence fuse into the geometric co-support map $E_{\mathrm{co}} = \sqrt{E_{\mathrm{L12}} E_{\mathrm{L3}}}$; and exact global $5\times 5$ Viterbi dynamic programming \citep{viterbi1967error} reads out continuous sub-patch centroids along the control-correlated axis.
+
+\paragraph{Non-Abelian Catalyst-Switch Holonomy and Wilson-Loop Crucible.}
+What if the hidden dark body's physical parameters $(\omega_0(\sigma), k_d(\sigma), \beta_z(\sigma))$ switch discretely under an unobserved non-Abelian catalyst-isomer state $\sigma_t \in S_4$ or $S_5$ driven by pulse words? Two distinct switching laws can agree identically on all Abelian-aliased pulse counts, making passive observation or isotropic GP-UCB exploration blind to order dependence. We represent Coxeter transposition generators via the pole-free diagonal Pad\'e $[3/3]$ unitary map $R_{3,3}(iH) \in U(b)$ \citep{hairer2006geometric}, which hits the exact reflection eigenvalue $-1$ at finite norm $\lambda=\sqrt{10}$, and read out the center-free projective adjoint invariant $\psi_{PU(b)}(P) = \operatorname{Re}\diag(P D_{\mathrm{reg}} P^H)$ ($D_{\mathrm{reg}}=\diag(1,\dots,b)$), which is algebraically invariant to $U(1)$ global phase drift. Quantizing $\psi_{PU(b)}(P)$ into 12-bit ultrametric keys indexes an exact $O(L)$ $p$-adic Vladimirov--Sherman--Morrison (VSM) tree \citep{vladimirov1994padic} matching dense Cholesky kernel regression to machine precision. A \emph{Wilson-Loop Duhem--Quine Crucible} then selects non-commuting commutator words maximizing balanced dual-resolvent falsification separation among surviving hypotheses using only physical Operator~I--III dark-frequency readouts, contrasting directly against GP-UCB \citep{srinivas2010gaussian} and random probing.
+
+%----------------------------------------------------------------------
+\subsection{Component-to-Code Mapping and Operator Accounting}
+\label{sec:accounting}
+%----------------------------------------------------------------------
+
+Table~\ref{tab:accounting} maps every mathematical operator in \textsc{PK-GHT} to its exact Python module and identifier inside \texttt{pauli\_ghost/}, confirming that zero neural backpropagation is used anywhere in our pipeline (only the external \texttt{MLP} baselines use Adam gradient descent).
+
+\begin{table}[t]
+\centering
+\caption{Component-to-code mapping in \texttt{pauli\_ghost} v0.1.0. Every stage runs in closed form (linear algebra, convex QP, Kalman smoothing, or Viterbi DP) with zero gradient backpropagation.}
+\label{tab:accounting}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Conceptual Stage} & \textbf{Module (\texttt{pauli\_ghost/})} & \textbf{Primary Identifier} & \textbf{Closed-Form / Algorithmic Rule} \\
+\midrule
+Exact \texttt{sinc} RFF \& Volterra & \texttt{volterra\_resolvent} & \texttt{SincRFFPotential}, \texttt{fit\_sinc\_volterra} & Exact \texttt{sinc} grad + Cholesky \\
+Weak-form causal-IV balance & \texttt{volterra\_resolvent} & \texttt{fit\_weak\_form\_volterra} & Hann $W{=}20$ SBP + IV + passive QP \\
+Sliding weak-form (hardware) & \texttt{real\_hardware} & \texttt{fit\_sliding\_weak\_form\_volterra} & Analytic $C^4$ window + active-set QP \\
+Pauli--Krein Hankel witness & \texttt{pauli\_krein} & \texttt{pauli\_krein\_hankel} & FTC $P_\perp H_M P_\perp$ + split $\tau_{\mathrm{null}}$ \\
+Kung--Pencil purification & \texttt{pauli\_krein} & \texttt{kung\_pencil\_decompose} & SVD shift pencil + PSD bath poles \\
+Symplectic RTS observer & \texttt{pauli\_krein} & \texttt{KungSymplecticObserver} & Fixed-interval Kalman smoother \\
+Coupled energy rollout & \texttt{pauli\_krein} & \texttt{CoupledDarkSincPHS} & Box QP + Schur + Picard DG \\
+Zero-backprop visual tracker & \texttt{visual\_dark\_matter} & \texttt{MPFOBIVisualPoseExtractor} & \texttt{DINOv2} L3$\times$L12 + MP-FOBI + Viterbi \\
+Non-Abelian holonomy \& tree & \texttt{catalyst\_crucible} & \texttt{Pade33Holonomy}, \texttt{PadicVSM} & Pad\'e $[3/3]$ $PU(b)$ + $O(L)$ VSM \\
+Active commutator probing & \texttt{catalyst\_crucible} & \texttt{WilsonLoopCrucible} & Wilson-loop Duhem--Quine splits \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+%======================================================================
+\section{Experimental Evaluation}
+\label{sec:experiments}
+%======================================================================
+
+\paragraph{Provenance and Statistical Scope.}
+{\sloppy All simulation, 2D/3D video, catalyst-switch, and detuning-sweep benchmarks are executed across 3 independent random seeds ($0, 1, 2$) on a single NVIDIA L4 GPU ($<0.8$\,GB peak VRAM), and all four real physical hardware benchmarks execute directly on live experimental recordings from \texttt{nonlinearbenchmark.org} ($12/12$ pre-registered gates PASS, $0.02$\,GB peak VRAM, zero synthetic fallbacks). Zero ground-truth dark sensors or visual segmentation masks are ever provided at inference. Every table and prose number is programmatically verified against three archived JSON logs---(i) \texttt{results/kill\_\allowbreak test\_\allowbreak v3\_\allowbreak results.json} (500-mode Debye bath, 2D \texttt{DINOv2} video, and non-Abelian catalyst switches), (ii) \texttt{results/mujoco\_\allowbreak and\_\allowbreak sweep\_\allowbreak results.json} (3D MuJoCo occluded video, 36-cell analytical phase diagram, and $5/5$-frequency real-\texttt{DINOv2} MuJoCo sweep), and (iii) \texttt{results/real\_\allowbreak hardware\_\allowbreak benchmark\_\allowbreak results.json} (Silverbox, CED, F-16 GVT, and EMPS)---via \texttt{scripts/verify\_\allowbreak paper\_\allowbreak numbers.py}.\par}
+
+%----------------------------------------------------------------------
+\subsection{Multi-Physics Dark Counting and Reconstruction Behind a 500-Mode Debye Bath}
+\label{sec:suite1}
+%----------------------------------------------------------------------
+
+To test whether Operator~II truly ignores massive passive dissipation, we evaluate 7 multi-physics configurations per seed across 1D Duffing ($d_v=1$, $n_{\mathrm{dark}} \in \{0,1,2,3\}$) and 2D softened Kepler central-force potentials ($d_v=2$, $n_{\mathrm{dark}} \in \{0,1,2\}$), each coupled to a $N_{\mathrm{bath}}=500$-mode viscoelastic Debye thermal bath ($\lambda_r \in [0.3, 8.5]$). Table~\ref{tab:suite1} and Figure~\ref{fig:s1s3}A summarize 3-seed results.
+
+\textsc{PK-GHT} achieves \textbf{100.0\%} exact dark-body counting across all $21/21$ seed-configuration runs with \textbf{0} false positives at $n_{\mathrm{dark}}=0$, whereas blind unsigned Hankel-SVD achieves only \textbf{14.3\%} accuracy because the 500-mode bath populates rank 2--4 even when zero dark bodies exist. The \texttt{sinc} discrete gradient satisfies the discrete chain rule to $3.31\times 10^{-16}$. Blind trajectory reconstruction attains gauge-invariant $R^2=0.9941$ (1D Duffing) and subspace $R^2=0.9761$ (2D Kepler). Crucially, in the underdetermined rank-bottleneck regime ($n_{\mathrm{dark}}=2 > d_v=1$), the Kung symplectic RTS observer recovers the full 2-body hidden subspace at $R^2=0.9762$. On held-out 200-step nonlinear free-ringdown beat revivals ($\beta_z=1.10$), \texttt{CoupledDarkSincPHS} achieves $R^2=0.9958$, outperforming visible-only \texttt{Sinc-pHS} ($R^2=-0.0407$, \textbf{$+103.7$\,pp}) and visible-only STLSQ SINDy ($R^2=-0.0473$, \textbf{$+104.3$\,pp}).
+
+\noindent\textit{Takeaway.} Sign-indefinite Krein certification separates 0--3 hidden conservative bodies from 500 thermal bath modes with zero false alarms, while Kung RTS smoothing overcomes the single-sensor rank bottleneck ($n_{\mathrm{dark}} > d_v$).
+
+\begin{table}[t]
+\centering
+\caption{\textbf{500-Mode Debye Thermal Bath Multi-Physics Benchmark (3 seeds):} Exact dark-body counting across 1D Duffing ($n_{\mathrm{dark}}\in\{0,1,2,3\}$) and 2D Kepler ($n_{\mathrm{dark}}\in\{0,1,2\}$), blind hidden-state recovery (including the rank-bottleneck $n_{\mathrm{dark}}=2 > d_v=1$ observer), and held-out 200-step nonlinear free-ringdown forecasting.}
+\label{tab:suite1}
+\small
+\setlength{\tabcolsep}{5pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Metric / Benchmark} & \textbf{\textsc{PK-GHT} (Ours)} & \textbf{Hankel-SVD} & \textbf{Vis-Only pHS} & \textbf{Vis-Only SINDy} \\
+\midrule
+Exact Dark Count Acc.\ ($21$ runs) & \textbf{100.0\%} & 14.3\% & --- & --- \\
+False Positives at $n_{\mathrm{dark}}=0$ & \textbf{0 / 6} & 6 / 6 & --- & --- \\
+Blind Dark $R^2$ (1D Duffing) & \textbf{0.9941} & --- & --- & --- \\
+Blind Dark Subspace $R^2$ (2D Kepler) & \textbf{0.9761} & --- & --- & --- \\
+Kung Observer Subspace $R^2$ ($n_d=2, d_v=1$) & \textbf{0.9762} & --- & --- & --- \\
+200-Step Ringdown Forecast $R^2$ & \textbf{0.9958} & --- & $-0.0407$ & $-0.0473$ \\
+Gain vs.\ Visible-Only Baseline & --- & --- & \textbf{$+103.7$\,pp} & \textbf{$+104.3$\,pp} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/suite1_suite3_summary.pdf}
+\caption{\textbf{Multi-Physics Debye Bath and Non-Abelian Catalyst-Switch Verification (3-seed L4 runs).} \textbf{A:} Normalized smallest 4 Krein eigenvalues $\lambda_i/\tau_{\mathrm{null}}$ across all 7 multi-physics configurations behind 500 passive Debye bath modes; exactly $n_{\mathrm{dark}}$ eigenvalues cross $-\tau_{\mathrm{null}}$ ($100.0\%$ exact count, $0$ FP) while Hankel-SVD fails ($14.3\%$). \textbf{B:} Hidden $S_4/S_5$ catalyst-switch identification: the Wilson-Loop Crucible identifies the true non-Abelian law among $M=64$ Abelian-aliased hypotheses in exactly $6.00$ physical probes ($7.87\times$ fewer than GP-UCB's $47.23$ probes and $10.5\times$ fewer than random's $62.73$ probes), enabling switched dark-sheet rollout $R^2=0.9655$.}
+\label{fig:s1s3}
+\end{figure}
+
+%----------------------------------------------------------------------
+\subsection{Occluded Visual Tomography with Frozen \texttt{DINOv2} Features (2D and 3D MuJoCo)}
+\label{sec:suite2_mujoco}
+%----------------------------------------------------------------------
+
+Next we remove direct position and velocity sensors entirely and ask whether \textsc{PK-GHT} can discover and reconstruct a completely invisible body from raw $224\times 224$ RGB video using frozen \texttt{facebook/dinov2-small} features (zero pixel gradients, zero masks).
+
+\paragraph{2D Chaotic Distractor Video (+200-Mode Bath).}
+A frozen \texttt{facebook/dinov2-small} backbone watches $224\times 224$ RGB videos of a single visible orbiter ($\sim 4.5\%$ image area) surrounded by $95\%$ chaotic moving background distractors, coupled to a 200-mode thermal bath and a 0-pixel off-camera nonlinear dark body. Adversarial negative controls ($n_{\mathrm{dark}}=0$) apply strong mid-episode chaotic background frequency shifts oscillating right near the dark resonance frequency to test whether visual distractors can spoof a ghost.
+
+\paragraph{Real 3D MuJoCo Occluded Rigid-Body Rig.}
+To test full 3D rigid-body physics, perspective projection, lighting, and physical occlusion, we build a two-chamber MuJoCo MJCF rig \citep{todorov2012mujoco} (Figure~\ref{fig:mujoco_views}): a front chamber holds an articulated 3D robotic pendulum arm (\texttt{vis\_\allowbreak arm}) plus four moving 3D distractor panels and dynamic lighting, separated by an opaque 3D occluder wall from a concealed rear chamber containing a hidden 3D dark pendulum (\texttt{dark\_\allowbreak arm}), three real MuJoCo overdamped Maxwell damper bodies (\texttt{bath\_\allowbreak 0..2}), and a physical MuJoCo spatial coupling tendon (\texttt{t\_\allowbreak couple}). Before running visual inference, programmatic sanity checks verify:
+\begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt]
+    \item \textbf{Bit-Exact Zero-Pixel Occlusion ($224\times 224$):} Sweeping \texttt{qpos[j\_dark]} across $[-0.85,+0.92]$\,rad, recoloring the dark bob to vivid magenta, and resizing its geom radius from $0.135$\,m to $0.220$\,m each yield $\max|\Delta\mathrm{RGB}| = 0$ (exact $0/0/0$-pixel leakage).
+    \item \textbf{Physical Energy and Tendon Coupling:} Undamped MuJoCo RK4 integration conserves mechanical energy to relative drift $8.47\times 10^{-11}$, producing a $0.6449$\,rad coupled dark swing when attached versus exact $0.0000$\,rad when detached ($k_{\mathrm{dark}}=0$).
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/mujoco_occluded_views.png}
+\caption{\textbf{Real 3D MuJoCo Occluded Coupled-Body Rig.} \emph{Top:} Front camera (\texttt{cam\_front}, raw input to frozen \texttt{facebook/dinov2-small}, $0$ dark pixels) across drive, energy transfer, and beat revival, plus the adversarial chaotic 3D background-shift control ($k_{\mathrm{dark}}=0$, $0$ false positives). \emph{Bottom:} Synchronized unoccluded overhead god's-eye and rear-chamber views revealing the hidden cyan dark pendulum, red coupling tendon, and passive bath cylinders, alongside the exact pixel-difference occlusion proof ($\max|\Delta\mathrm{RGB}|=0$).}
+\label{fig:mujoco_views}
+\end{figure}
+
+Table~\ref{tab:vision} reports 3-seed real-\texttt{DINOv2-small} performance on both 2D and 3D MuJoCo benchmarks, and Figure~\ref{fig:mujoco_recon} visualizes the MuJoCo trajectory reconstruction and Krein spectrum. Despite zero pixel backpropagation, zero masks, and zero dark pixels, \textsc{PK-GHT} achieves $\mathrm{AUROC}=1.0000$ and \textbf{0 false triggers} on all chaotic background-shift controls across both video benchmarks. In 3D MuJoCo, blind MP-FOBI extracts visible pose at $R^2=0.9958$ ($\sigma_q=0.0118$), the augmented Kung RTS observer reconstructs the completely occluded hidden joint angle \texttt{qpos[j\_dark]} at $R^2=0.9827$, and \texttt{CoupledDarkSincPHS} forecasts 100-step free-ringdown beat revivals at $R^2=0.9805$---\textbf{$+106.0$\,pp} over 1-body \texttt{Sinc-pHS} ($-0.0799$) and \textbf{$+49.3$\,pp} over a lagged visual MLP ($0.4872$). All $10/10$ pre-registered MuJoCo gates pass at $0.72$\,GB peak VRAM.
+
+\noindent\textit{Takeaway.} Weak-form summation by parts and frozen \texttt{DINOv2} co-support tracking bridge raw $224\times 224$ pixels to quantitative ghost tomography without training a single neural weight, reconstructing a hidden 3D joint angle that never appears in any camera frame.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Frozen \texttt{DINOv2-small} ($224\times 224$) Zero-Pixel Occluded Video Tomography (3 seeds):} 2D chaotic distractors + 200-mode Debye bath vs.\ real 3D MuJoCo rigid-body occluded rig ($r_\omega=1.0, k_{\mathrm{dark}}=2.15$, bit-exact $0/0/0$-px occlusion).}
+\label{tab:vision}
+\small
+\setlength{\tabcolsep}{6pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Metric (3-Seed Mean on 1$\times$ NVIDIA L4)} & \textbf{2D Chaotic Video (\texttt{DINOv2})} & \textbf{3D MuJoCo Rig (\texttt{DINOv2})} \\
+\midrule
+Unsupervised Visual Pose $R^2$ (est.\ $\sigma_q$) & $0.9908$ ($0.0577$) & \textbf{0.9958} ($0.0118$) \\
+Dark-Body Detection AUROC & \textbf{1.0000} & \textbf{1.0000} \\
+Chaotic BG-Shift False Positives ($n_{\mathrm{dark}}=0$) & \textbf{0 / 18} & \textbf{0 / 9} \\
+Blind Off-Camera Dark Trajectory $R^2$ & \textbf{0.9674} & \textbf{0.9827} \\
+100-Step Ringdown \textsc{PK-GHT} $R^2$ & \textbf{0.9556} & \textbf{0.9805} \\
+100-Step Ringdown 1-Body \texttt{Sinc-pHS} $R^2$ (Gain) & $0.3013$ ($+65.4$\,pp) & $-0.0799$ (\textbf{$+106.0$\,pp}) \\
+100-Step Ringdown Visual MLP $R^2$ (Gain) & $0.3869$ ($+56.9$\,pp) & $0.4872$ (\textbf{$+49.3$\,pp}) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/mujoco_dark_reconstruction.pdf}
+\caption{\textbf{Real 3D MuJoCo Blind Ghost Tomography (\texttt{facebook/dinov2-small}, $224\times 224$).} \textbf{A:} Blind MP-FOBI visual pose tracking ($R^2=0.9958$). \textbf{B:} Blind reconstruction of the completely occluded rear joint angle $q_{\mathrm{dark}}(t)$ ($R^2=0.9827$, 0 pixels observed). \textbf{C:} Held-out 100-step free-ringdown beat-revival forecast: \textsc{PK-GHT} ($R^2=0.9805$) tracks energy return whereas 1-body pHS ($-0.0799$) and Visual MLP ($0.4872$) fail. \textbf{D:} Normalized Pauli--Krein Hankel eigenvalue spectrum showing a single certified negative Krein eigenvalue ($-\lambda_1/\tau_{\mathrm{null}} > 3$) for the occluded dark body and zero threshold crossings for the chaotic 3D background-shift control.}
+\label{fig:mujoco_recon}
+\end{figure}
+
+%----------------------------------------------------------------------
+\subsection{Hidden Non-Abelian $S_4/S_5$ Catalyst-Switched Dark Oscillators}
+\label{sec:suite3}
+%----------------------------------------------------------------------
+
+We next couple a 1D Duffing visible port and 200-mode bath to a hidden dark oscillator whose Hamiltonian sheet switches between two physical regimes under unobserved $S_4/S_5$ catalyst-isomer states ($M=64$ Abelian-aliased switching laws; seeds $0,2$ use $S_5$, seed $1$ uses $S_4$). As reported in Table~\ref{tab:suite3} and Figure~\ref{fig:s1s3}B, the Wilson-Loop Duhem--Quine Crucible isolates the exact hidden law in \textbf{6.00} physical dark-sector probes (hitting the information-theoretic binary lower bound $\log_2 64 = 6$) with \textbf{100.0\%} accuracy---a \textbf{7.87$\times$} speedup over GP-UCB ($47.23$ probes) and $10.5\times$ over random probing ($62.73$ probes). Over $T=4{,}096$ non-commuting pulses, the diagonal Pad\'e $[3/3]$ $PU(b)$ holonomy exhibits maximum unitary drift $2.52\times 10^{-13}$ and $U(1)$ phase invariance error $8.88\times 10^{-16}$, while the $O(L)$ $p$-adic VSM tree matches dense Cholesky to $6.66\times 10^{-16}$. Tracking held-out non-commuting switch trajectories yields coupled dark-sheet rollout $R^2=0.9655$, compared to $-0.0958$ for an unswitched Abelian baseline and $0.2420$ for visible-only \texttt{Sinc-pHS}.
+
+\noindent\textit{Takeaway.} Non-commuting commutator probing turns Operator~I--III frequency readouts into an optimal binary decision tree over hidden permutation laws, preserving unitary and ultrametric invariants to near machine precision.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Hidden Non-Abelian $S_4/S_5$ Catalyst-Switched Dark Oscillators ($M=64$, 3 seeds):} Active probing sample efficiency, algebraic invariants over $T=4{,}096$ pulses, and held-out switched dark-sheet rollout accuracy.}
+\label{tab:suite3}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lc@{\quad}lc@{}}
+\toprule
+\textbf{Active Probing Metric} & \textbf{Value} & \textbf{Algebraic \& Rollout Metric} & \textbf{Value} \\
+\midrule
+Wilson-Loop Crucible Probes & \textbf{6.00} (100\% ID) & Max $PU(b)$ Unitary Drift ($T=4096$) & $2.52\times 10^{-13}$ \\
+GP-UCB Baseline Probes & $47.23$ (\textbf{7.87$\times$} slower) & Max $U(1)$ Phase Invariance Error & $8.88\times 10^{-16}$ \\
+Random Probing Baseline & $62.73$ ($10.5\times$ slower) & Max $O(L)$ $p$-Adic VSM Cholesky Err & $6.66\times 10^{-16}$ \\
+Switched Dark-Sheet Rollout $R^2$ & \textbf{0.9655} & Unswitched Abelian / Vis-Only $R^2$ & $-0.0958$ / $0.2420$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+%----------------------------------------------------------------------
+\subsection{Off-Resonance Detuning and Coupling Observability Phase Diagram}
+\label{sec:detuning}
+%----------------------------------------------------------------------
+
+A natural scientific objection to coupled-oscillator benchmarks is reliance on $1:1$ resonance ($r_\omega=1.0$). We therefore map the full 2D phase diagram across $9$ detuning ratios $r_\omega \in \{0.50,\allowbreak 0.65,\allowbreak 0.80,\allowbreak 0.90,\allowbreak 1.00,\allowbreak 1.15,\allowbreak 1.35,\allowbreak 1.60,\allowbreak 2.00\}$ (a $4\times$ frequency span) and $4$ coupling stiffnesses $k_{\mathrm{dark}} \in \{0.40,\allowbreak 0.80,\allowbreak 1.40,\allowbreak 2.15\}$ (36 cells $\times$ 3 seeds, 200-mode Debye bath, realistic pose noise $\sigma_q=0.03$, broadband multi-sine drive bursts) under \emph{strictly blind gating}: whenever Operator~II estimates $\hat{n}_{\mathrm{dark}}=0$, \textsc{PK-GHT} refuses to hallucinate a dark mode ($R^2_{\mathrm{dark}}=0$) and conservatively falls back to 1-body \texttt{Sinc-pHS}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/detuning_phase_diagram.pdf}
+\caption{\textbf{Off-Resonance Detuning and Coupling Observability Phase Diagram.} \textbf{A--C:} Complete 36-cell ($9\times 4$, 3-seed) analytical phase diagram behind a 200-mode Debye bath ($\sigma_q=0.03$). Red dashed contour marks theoretical Krein kernel amplitude $A_{\mathrm{dark}} = k_{\mathrm{dark}}^2/(\omega_{\mathrm{dark}}^2+k_{\mathrm{dark}}) = 0.20$. Above the contour ($k_{\mathrm{dark}}\ge 1.40$), \textsc{PK-GHT} achieves $\mathrm{AUROC}=1.000$ and $0.0\%$ FP across the entire $4\times$ frequency range $r_\omega\in[0.50,2.00]$; below the contour ($k_{\mathrm{dark}}=0.40$), Krein SNR falls below $\tau_{\mathrm{null}}$, yielding an honest, zero-FP observability boundary. \textbf{D:} Complete $5/5$-frequency real-\texttt{DINOv2-small} 3D MuJoCo rigid-body detuning sweep ($k_{\mathrm{dark}}=2.15$, 3 seeds per frequency, \texttt{budget\_stopped=false}): across $r_\omega\in\{0.60,0.80,1.00,1.30,1.70\}$, \textsc{PK-GHT} achieves $\mathrm{AUROC}=1.000$, $0.0\%$ FP, mean blind off-camera dark $R^2=0.9824$, and mean 100-step ringdown $R^2=0.9712$ ($+121.1$\,pp over 1-body pHS and $+53.0$\,pp over Visual MLP).}
+\label{fig:detuning}
+\end{figure}
+
+Figure~\ref{fig:detuning} and Table~\ref{tab:detuning} reveal three physically crisp regimes aligned directly with Eq.~\eqref{eq:adark}:
+\begin{enumerate}[leftmargin=*,itemsep=2pt,topsep=2pt]
+    \item \textbf{Broad Off-Resonance Plateau ($k_{\mathrm{dark}}\ge 1.40$):} Across the 14 interior plateau cells ($k_{\mathrm{dark}}\in\{1.40,2.15\}$, $r_\omega\in[0.65,1.60]$), \textsc{PK-GHT} achieves $\mathrm{AUROC}=1.0000$, \textbf{0.0\%} FP, $99.2\%$ exact count accuracy, blind off-camera dark $R^2=0.9369$, and 100-step ringdown $R^2=0.9184$ (\textbf{$+112.3$\,pp} over 1-body pHS). At $k_{\mathrm{dark}}=2.15$, all $9/9$ detuning ratios across $[0.50, 2.00]$ attain $\mathrm{AUROC}=1.000$, $0\%$ FP, blind dark $R^2 \in [0.958, 0.994]$, and ringdown $R^2 \in [0.900, 0.990]$.
+    \item \textbf{Transition Regime ($k_{\mathrm{dark}}=0.80$):} As $A_{\mathrm{dark}}$ crosses $\sim 0.20\text{--}0.50$, AUROC remains $1.000$ for $r_\omega\in[0.90, 1.60]$ while count recall transitions smoothly ($50.0\%$ to $77.8\%$), with only a single false positive across all 324 negative controls in the entire 36-cell sweep (overall FP rate $0.31\%$).
+    \item \textbf{Honest Weak-Coupling Observability Boundary ($k_{\mathrm{dark}}=0.40$):} Here $A_{\mathrm{dark}} \in [0.032, 0.233]$ drops below the split-calibrated noise floor ($S_{\mathrm{dark}} \in [0.19, 0.40] < 1.0$, weak-far mean $0.246$). \textsc{PK-GHT} produces \textbf{0.0\%} false positives across all $9/9$ weak-coupling cells and safely falls back to the 1-body model (which already attains $R^2 \in [0.767, 0.985]$ because weak coupling barely perturbs visible motion).
+\end{enumerate}
+
+\paragraph{Complete 5/5 Real 3D MuJoCo Off-Resonance Detuning Sweep.}
+We further run the full blind \texttt{facebook/dinov2-small} ($224\times 224$) 3D MuJoCo occluded-video pipeline across all $5/5$ detuning ratios $r_\omega \in \{0.60, 0.80, 1.00, 1.30, 1.70\}$ ($k_{\mathrm{dark}}=2.15$, 3 seeds each, broadband multi-sine ringdown bursts, \texttt{budget\_\allowbreak stopped=false}). As shown in Figure~\ref{fig:detuning}D and Table~\ref{tab:detuning}, \textsc{PK-GHT} achieves $\mathrm{AUROC}=1.000$, \textbf{0.0\%} FP, and visual pose $R^2 \ge 0.9947$ at every single frequency, with $100.0\%$ exact count across $r_\omega \in \{0.60, 0.80, 1.00, 1.30\}$ and an honest dip to $83.3\%$ count recall ($0.0\%$ FP, $\mathrm{AUROC}=1.000$) at the stiffest detuning $r_\omega=1.70$ where $A_{\mathrm{dark}}$ falls to $0.774$. Across all $5/5$ frequencies, \textsc{PK-GHT} attains mean blind off-camera dark $R^2=0.9824$ (range $[0.9739, 0.9926]$) and mean 100-step ringdown $R^2=0.9712$ (range $[0.9363, 0.9886]$), outperforming 1-body \texttt{Sinc-pHS} ($-0.2401$) by \textbf{$+121.1$\,pp} ($+35.3$ to $+203.4$\,pp) and Visual MLP ($0.4415$) by \textbf{$+53.0$\,pp} ($+31.7$ to $+69.1$\,pp).
+
+\noindent\textit{Takeaway.} Off-resonance ghost discovery works cleanly across a $4\times$ frequency span whenever $A_{\mathrm{dark}}$ exceeds the split noise floor, and degrades safely with zero false discoveries once coupling drops below $k_{\mathrm{dark}}=0.40$.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Off-Resonance Detuning Summary (3 seeds):} Complete 36-cell analytical phase diagram (200-mode bath, $\sigma_q=0.03$) and complete $5/5$-frequency real-\texttt{DINOv2-small} ($224\times 224$) 3D MuJoCo detuning sweep (\texttt{budget\_stopped=false}, broadband ringdown, $k_{\mathrm{dark}}=2.15$).}
+\label{tab:detuning}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Regime / Sweep Point} & \textbf{AUROC} & \textbf{FP Rate} & \textbf{Exact Cnt} & \textbf{Dark $R^2$} & \textbf{PK $R^2$} & \textbf{Gain vs.\ 1B (MLP)} \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Analytical 36-Cell Phase Diagram (36/36 complete, overall FP $= 0.31\%$)}} \\
+Strong Plateau ($k_d \ge 1.40, r_\omega \in [0.65,1.60]$) & 1.000 & 0.000 & 99.2\% & 0.9369 & 0.9184 & $+112.3$\,pp \\
+Strongest Row ($k_d = 2.15$, all $9$ $r_\omega \in [0.50,2.00]$) & 1.000 & 0.000 & 98.8\% & 0.9800 & 0.9588 & $+108.5$\,pp \\
+Weak-Coupling Boundary ($k_d = 0.40$, all $9$ $r_\omega$) & 0.473 & 0.000 & 50.0\%\textsuperscript{$\dagger$} & 0.0000 & 0.9108 & $+0.0$\,pp \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Real-\texttt{DINOv2} 3D MuJoCo Detuning Sweep (5/5 complete, $k_d=2.15$, 3 seeds/freq)}} \\
+MuJoCo $r_\omega = 0.60$ (pose $R^2=0.9947$) & 1.000 & 0.000 & 100.0\% & 0.9739 & 0.9363 & $+203.4$\,pp ($+68.6$) \\
+MuJoCo $r_\omega = 0.80$ (pose $R^2=0.9957$) & 1.000 & 0.000 & 100.0\% & 0.9875 & 0.9684 & $+157.6$\,pp ($+69.1$) \\
+MuJoCo $r_\omega = 1.00$ (pose $R^2=0.9962$) & 1.000 & 0.000 & 100.0\% & 0.9824 & 0.9766 & $+97.7$\,pp ($+52.6$) \\
+MuJoCo $r_\omega = 1.30$ (pose $R^2=0.9952$) & 1.000 & 0.000 & 100.0\% & 0.9926 & 0.9886 & $+35.3$\,pp ($+42.9$) \\
+MuJoCo $r_\omega = 1.70$ (pose $R^2=0.9950$) & 1.000 & 0.000 & 83.3\% & 0.9756 & 0.9860 & $+111.6$\,pp ($+31.7$) \\
+\textbf{MuJoCo 5/5 Sweep Mean} (pose $R^2=0.9953$) & \textbf{1.000} & \textbf{0.000} & \textbf{96.7\%} & \textbf{0.9824} & \textbf{0.9712} & \textbf{$+121.1$\,pp ($+53.0$)} \\
+\bottomrule
+\end{tabular}%
+}
+\\[3pt]
+\parbox{\linewidth}{\footnotesize \textsuperscript{$\dagger$}$50.0\%$ exact count at $k_d=0.40$ reflects $100\%$ true negatives ($0$ FP) and $0\%$ positive triggers below the Krein SNR floor (safe 1-body fallback).}
+\end{table}
+
+%----------------------------------------------------------------------
+\subsection{Real Physical Hardware Validation Across Four Nonlinear Systems}
+\label{sec:real_hardware}
+%----------------------------------------------------------------------
+
+Simulators---even accurate 3D physics engines---still obey idealized equations. To test whether \textsc{PK-GHT} survives genuine experimental sensor noise, unmodeled hardware nonlinearities, and real mechanical coupling, we evaluate four standard physical hardware benchmarks from \texttt{nonlinearbenchmark.\allowbreak org} \citep{schoukens2019nonlinear} (100\% live physical recordings, zero synthetic fallback, all $12/12$ pre-registered gates PASS in $157.8$\,s at $0.02$\,GB peak VRAM). Every dataset is compared against 1-body \texttt{Sinc-pHS}, linear subspace state-space identification (\texttt{Linear-SS}), and a fully converged 1{,}200-epoch autoregressive neural baseline (\texttt{MLP}). Results are summarized in Table~\ref{tab:real_hardware} and Figures~\ref{fig:real_hw_summary}--\ref{fig:f16_wingtip}.
+
+\begin{enumerate}[leftmargin=*,itemsep=2pt,topsep=2pt]
+    \item \textbf{Silverbox Electronic Duffing Oscillator (Negative Control, \citealp{wigren2013three}):} An analog electronic circuit realizing a single-degree-of-freedom forced Duffing oscillator ($f_s = 610.35$\,Hz, $65{,}062$ training samples). Operator~II certifies $\hat{n}_{\mathrm{dark}}=0$ ($S_{\mathrm{dark}} = 0.882 < 1$, zero false positives) and cleanly routes to 1-body \texttt{Sinc-pHS}, achieving free-run simulation RMSE of \textbf{0.965\,mV} ($R^2 = 0.99968$, $21{,}638$ steps) on the held-out multisine test and \textbf{0.794\,mV} ($R^2 = 0.99966$, $31{,}950$ steps) on the arrow no-extrapolation test---outperforming the converged \texttt{MLP} ($2.651$\,mV / $2.930$\,mV) by $2.7\times$--$3.7\times$ and \texttt{Linear-SS} ($7.131$\,mV / $6.692$\,mV) by $>7\times$.
+    \item \textbf{Coupled Electric Drives (Hidden Elastic Belt--Pulley Mode, \citealp{wigren2017coupled}):} Two physical electric motors coupled via a flexible belt to a spring-loaded pulley whose speed is measured while internal belt tension/pulley oscillation is unobserved ($f_s = 50.0$\,Hz, $800$ training samples). Operator~II detects exactly $\hat{n}_{\mathrm{dark}}=1$ coherent hidden mode ($n_{\mathrm{pk\_modes}} = 1$, $S_{\mathrm{dark}} = 2.628$, blind Kung resonance at $9.24$\,Hz), lifting weak-form balance $R^2$ from $0.2888$ to $0.8348$. On held-out free-run rollouts (low- and high-amplitude test splits), \textsc{PK-GHT} achieves mean RMSE \textbf{0.1043} ticks/s ($R^2 = \mathbf{0.9425}$; low-amp $0.0924$ / $0.9307$, high-amp $0.1161$ / $0.9543$), outperforming converged \texttt{MLP} ($0.1338$ / $0.9087$), 1-body \texttt{Sinc-pHS} ($0.1754$ / $0.8426$), and \texttt{Linear-SS} ($0.4128$ / $-0.0623$).
+    \item \textbf{Full-Scale F-16 Aircraft Ground Vibration Test (100\% Hidden Wingtip Payload, \citealp{noel2017f16}):} Real structural dynamics of a full-scale F-16 fighter aircraft (4TU.ResearchData DOI \texttt{10.4121/12954911}, trained on \texttt{Level5} and tested on held-out \texttt{Level6\_\allowbreak Validation}, decimated $6\times$ to $f_s = 66.67$\,Hz). \textsc{PK-GHT} observes \emph{only} the under-wing shaker force and right-wing sensor; the wingtip dummy-payload accelerometer (\texttt{ch2}) is \textbf{100\% unseen} during identification, training, and rollout. Operator~II strongly certifies coherent multi-mode hidden dynamics ($\hat{n}_{\mathrm{dark}}=7$, $S_{\mathrm{dark}} = 83.26$, weak-form $R^2$: $0.7455 \to 0.9866$), and Operator~III isolates four blind Kung modal frequencies $\{4.74, 6.66, 8.90, 10.32\}$\,Hz aligned directly with the unseen wingtip PSD (Figure~\ref{fig:f16_wingtip}D). On held-out \texttt{Level6} windows, literal $t=0$ zero-sensor pure-force dark-mode rollout reconstructs the unseen wingtip acceleration $a_2(t)$ at \textbf{$R^2 = 0.7719$} (RTS dark-only $0.7238$; dark+vis $0.7925$, $+12.0$\,pp over visible-only $0.6726$) and wingtip velocity $v_2(t)$ at \textbf{$R^2 = 0.7334$} (RTS dark-only $0.7265$; dark+vis \textbf{$0.7471$}, \textbf{$+38.8$\,pp} over visible-only $0.3594$, relative wing-to-tip deflection $R^2 = 0.3761$). On 200-step ($3.0$\,s) held-out right-wing forecasts, \textsc{PK-GHT} attains \textbf{$R^2 = 0.9074$} ($\mathrm{RMSE}=0.3450$), beating \texttt{Linear-SS} ($0.8898$), 1-body \texttt{Sinc-pHS} ($0.8855$), and \texttt{MLP} ($-0.2570$).
+    \item \textbf{EMPS Prismatic Robot Joint (Honest Non-Smooth Stribeck Friction Stress Test, \citealp{janot2019emps}):} A 1-DOF industrial electro-mechanical positioning drive ($f_s = 1{,}000$\,Hz decimated $20\times$ to $50.0$\,Hz) dominated by discontinuous Coulomb/Stribeck dry friction ($F_c \operatorname{sgn}(v)$), deliberately probing our smooth-coupling assumption. Smooth \textsc{PK-GHT} honestly registers elevated Krein inertia ($S_{\mathrm{dark}}=17.52$, $\hat{n}_{\mathrm{dark}}=4$) as the smooth memory kernel tries to mimic discontinuous friction switching, yielding $1{,}223$-step free-run RMSE of $17.08$\,mm ($R^2 = 0.9566$, vs.\ $15.18$\,mm for smooth 1-body \texttt{Sinc-pHS}, $17.75$\,mm for \texttt{Linear-SS}, and $9.91$\,mm / $R^2=0.9854$ for converged \texttt{MLP}). Adding a single smooth Stribeck/Coulomb friction term to Operator~I immediately cuts the Krein score by \textbf{2.05$\times$} ($17.52 \to 8.53$, weak-form no-memory $R^2$: $0.9310 \to 0.9969$) and halves free-run position error to \textbf{8.59\,mm} ($R^2 = \mathbf{0.9890}$), surpassing the converged \texttt{MLP} ($9.91$\,mm).
+\end{enumerate}
+
+\noindent\textit{Takeaway.} Across four live physical rigs, \textsc{PK-GHT} refuses to fire on a genuine 1-DOF analog circuit (Silverbox), discovers real unobserved mechanical modes (CED elastic belt and 100\% unseen F-16 wingtip payload), and transparently exposes when unmodeled discontinuous friction (EMPS) violates smooth Mori--Zwanzig assumptions.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Real Physical Hardware Validation (\texttt{nonlinearbenchmark.org}, 100\% live physical data, 12/12 gates PASS):} Negative control (Silverbox), hidden elastic belt mode (CED), 100\% unseen aircraft wingtip payload (F-16 GVT), and honest non-smooth Stribeck friction stress test (EMPS).}
+\label{tab:real_hardware}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Hardware Rig (Role)} & \textbf{$\hat{n}_{\mathrm{dark}}$ ($S_{\mathrm{dark}}$)} & \textbf{Primary Metric} & \textbf{\textsc{PK-GHT}} & \textbf{1-Body pHS} & \textbf{Linear-SS} & \textbf{MLP} \\
+\midrule
+Silverbox (1-DOF Ctrl) & \textbf{0} ($0.882$) & Multisine RMSE (mV) $\downarrow$ & \textbf{0.965}\textsuperscript{a} & \textbf{0.965} & 7.131 & 2.651 \\
+Silverbox (Arrow Test) & \textbf{0} ($0.882$) & Arrow RMSE (mV) $\downarrow$ & \textbf{0.794}\textsuperscript{a} & \textbf{0.794} & 6.692 & 2.930 \\
+CED (Hidden Belt Mode) & \textbf{1} ($2.628$) & Mean RMSE (ticks/s) $\downarrow$ & \textbf{0.1043} & 0.1754 & 0.4128 & 0.1338 \\
+CED (Mean Test $R^2$) & \textbf{1} ($2.628$) & Free-Run $R^2$ $\uparrow$ & \textbf{0.9425} & 0.8426 & $-0.0623$ & 0.9087 \\
+F-16 GVT (Wing Forecast) & \textbf{7} ($83.26$) & 200-Step Wing $R^2$ $\uparrow$ & \textbf{0.9074} & 0.8855 & 0.8898 & $-0.2570$ \\
+F-16 GVT (Blind $a_2/v_2$) & 4 modeled & Pure-Force $R^2$ ($a_2/v_2$) $\uparrow$ & \textbf{0.7719/0.7334}\textsuperscript{b} & 0.6726/0.3594\textsuperscript{c} & --- & --- \\
+EMPS (Smooth Boundary) & 4 ($17.52$) & Rollout RMSE (mm) $\downarrow$ & 17.08 & 15.18 & 17.75 & 9.91 \\
+EMPS (+Stribeck) & 3 ($8.53$, $2.05\times\downarrow$) & Rollout RMSE (mm) $\downarrow$ & --- & \textbf{8.59}\textsuperscript{d} & 17.75 & 9.91 \\
+\bottomrule
+\end{tabular}%
+}
+\\[3pt]
+\parbox{\linewidth}{\footnotesize \textsuperscript{a}At $\hat{n}_{\mathrm{dark}}=0$, \textsc{PK-GHT} routes identically to 1-body \texttt{Sinc-pHS} ($R^2=0.99968$ multisine, $0.99966$ arrow). \textsuperscript{b}Literal $t=0$ zero-sensor pure-force dark modes ONLY on 100\% unseen wingtip \texttt{ch2}; combining dark+vis raises $a_2$ to $0.7925$ ($+12.0$\,pp) and $v_2$ to $0.7471$ ($+38.8$\,pp). \textsuperscript{c}Visible-only right-wing sensor linear projection baseline (\texttt{vis\_only\_r2}). \textsuperscript{d}1-body \texttt{Sinc-pHS} + single smooth Stribeck term ($R^2=0.9890$ vs.\ converged 1,200-epoch MLP $0.9854$).}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/real_hardware_summary.pdf}
+\caption{\textbf{Real Physical Hardware Benchmark Suite (\texttt{nonlinearbenchmark.org}).} \textbf{A:} Normalized Krein eigenvalues $\lambda_i/\tau_{\mathrm{null}}$ across all four physical rigs: Silverbox stays cleanly above $-\tau_{\mathrm{null}}$ ($\hat{n}_{\mathrm{dark}}=0$), CED certifies $\hat{n}_{\mathrm{dark}}=1$, F-16 GVT certifies $\hat{n}_{\mathrm{dark}}=7$, and EMPS shows $2.05\times$ Krein score reduction once Stribeck friction is modeled. \textbf{B:} Silverbox free-run simulation RMSE ($0.965$\,mV multisine, $0.794$\,mV arrow). \textbf{C:} Coupled Electric Drives free-run RMSE across Test~1 (low amp) and Test~2 (high amp), with \textsc{PK-GHT} achieving mean $R^2=0.9425$. \textbf{D:} F-16 right-wing forecast $R^2$ ($0.9074$) and EMPS stress test showing 1-body \texttt{Sinc-pHS}+Stribeck ($R^2=0.9890$, star) surpassing converged \texttt{MLP} ($0.9854$).}
+\label{fig:real_hw_summary}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/f16_blind_wingtip_reconstruction.pdf}
+\caption{\textbf{Full-Scale F-16 Aircraft Ground Vibration Test (\texttt{Level6\_Validation}): 100\% Blind Wingtip Payload Tomography.} \textbf{A:} Held-out 200-step ($3.0$\,s) right-wing displacement forecast (\textsc{PK-GHT} $R^2=0.9074$ vs.\ 1-body $0.8855$ and \texttt{MLP} $-0.2570$). \textbf{B:} Blind reconstruction of unseen wingtip velocity $v_2(t)$ (dark-only RTS $R^2=0.7265$, dark+vis $R^2=0.7471$, $+38.8$\,pp over visible-only $0.3594$). \textbf{C:} Pure-force blind wingtip acceleration $a_2(t)$ rolled out from literal $t=0$ with zero wing/wingtip sensors ($R^2=0.7719$). \textbf{D:} Blind Kung modal frequencies ($4.74, 6.66, 8.90, 10.32$\,Hz) aligning directly with true unseen wingtip acceleration PSD peaks.}
+\label{fig:f16_wingtip}
+\end{figure}
+
+\FloatBarrier
+%======================================================================
+\section{Related Work}
+\label{sec:related}
+%======================================================================
+
+\paragraph{Physics-Informed Dynamical Learning.}
+Hamiltonian Neural Networks \citep{greydanus2019hamiltonian}, Lagrangian Neural Networks \citep{cranmer2020lagrangian}, and Symplectic ODE-Net \citep{zhong2020symplectic} enforce conservative structure on observed coordinates, while SINDy \citep{brunton2016discovering} and Weak SINDy \citep{messenger2021weak} identify sparse governing equations. Unlike closed-system learners, \textsc{PK-GHT} explicitly models non-Markovian conservation defects via Mori--Zwanzig Volterra kernels \citep{zwanzig1961memory,mori1965transport,chorin2000optimal} and uses exact trigonometric RFF discrete gradients \citep{gonzalez1996time,mclachlan1999geometric,rahimi2007random} for energy-preserving coupled rollouts.
+
+\paragraph{Subspace Identification and Indefinite Inner-Product Spaces.}
+Ho--Kalman \citep{ho1966effective} and Kung's SVD realization \citep{kung1978identification} extract linear state-space models from Markov parameters, while Takens' theorem \citep{takens1981detecting} justifies delay embeddings. However, unsigned Hankel rank cannot separate high-dimensional passive relaxation from coherent oscillatory modes. \textsc{PK-GHT} bridges subspace realization with Bernstein--Widder complete monotonicity \citep{bernstein1929fonctions,widder1941laplace} and Krein--Langer indefinite operator theory \citep{bognar1974indefinite,krein1977fortsetzungsprobleme,azizov1989linear}: the negative inertia index of $\Ktilde$ isolates coherent dark degrees of freedom invariant to arbitrary bath size.
+
+\paragraph{Unsupervised Vision for Physics and Active Experimental Design.}
+Self-supervised ViTs such as \texttt{DINOv2} \citep{oquab2024dinov2} provide strong dense features but suffer from deep-layer attention halos and high-norm background register artifacts \citep{darcet2024vision}. Our Early-L3 $\times$ Late-L12 co-support with Marchenko--Pastur \citep{marchenko1967distribution} FOBI \citep{cardoso1989source} and Viterbi tracking \citep{viterbi1967error} suppresses these artifacts without fine-tuning. In our non-Abelian catalyst-switch study, the Wilson-Loop active crucible exploits non-commuting commutators rather than isotropic variance exploration such as GP-UCB \citep{srinivas2010gaussian}, paired with ultrametric $p$-adic VSM trees \citep{vladimirov1994padic}.
+
+%======================================================================
+\section{Limitations and Scope}
+\label{sec:limitations}
+%======================================================================
+
+A clear scientific claim must specify where the method stops working:
+\begin{enumerate}[leftmargin=*,itemsep=2pt,topsep=2pt]
+    \item \textbf{Weak-Coupling and Far-Detuning Observability Floor:} As proven in Theorem~\ref{thm:pauli_krein}(d) and mapped empirically at $k_{\mathrm{dark}}=0.40$ in Section~\ref{sec:detuning}, when the dark-mode kernel amplitude $A_{\mathrm{dark}} = k_{\mathrm{dark}}^2/(\omega_{\mathrm{dark}}^2 + k_{\mathrm{dark}})$ falls below the split-calibrated noise threshold $\tau_{\mathrm{null}}$, hidden bodies become statistically indistinguishable from measurement noise. While \textsc{PK-GHT} fails \emph{safely} ($0\%$ false positives and automatic fallback to 1-body pHS), recovering ultra-weakly coupled dark bodies requires longer observation horizons, lower pose noise, or higher excitation energy.
+    \item \textbf{Smooth Coupled Mechanics vs.\ Discontinuous Contact-Rich or Deformable Regimes:} Our Mori--Zwanzig Volterra expansion assumes smooth (or weakly anharmonic) bilateral coupling between visible and hidden sectors. As confirmed empirically by the real EMPS hardware stress test in Section~\ref{sec:real_hardware}, systems dominated by discontinuous Coulomb/Stribeck dry friction induce spurious Krein inertia in purely smooth Operator~I ($17.08$\,mm RMSE, $S_{\mathrm{dark}}=17.52$), whereas incorporating an explicit Stribeck dissipation term collapses the Krein score by $2.05\times$ and reduces error to $8.59$\,mm. Extending \textsc{PK-GHT} to general unilateral impacts, stick-slip contact, or infinite-dimensional continua requires hybrid event-triggered or PDE operators.
+    \item \textbf{Real Physical-Camera Video and Modal Gauge Ambiguity:} While Section~\ref{sec:real_hardware} validates \textsc{PK-GHT} on four live physical aircraft and electromechanical hardware sensor streams \citep{wigren2013three,wigren2017coupled,noel2017f16,janot2019emps} and Section~\ref{sec:suite2_mujoco} validates raw pixel tomography on rendered 3D MuJoCo video, deploying the monocular \texttt{DINOv2} visual pipeline on a real physical-camera tabletop video rig (with uncalibrated optics, motion blur, and uncontrolled lighting) remains future work. Moreover, unsupervised MP-FOBI tracks a single dominant controllable 1D/2D foreground coordinate without severe visible-body self-occlusion, and blind dark-body coordinates are fundamentally identifiable only up to an affine/orthogonal modal gauge transformation unless additional geometric priors are known.
+    \item \textbf{Rest-Quenched Active Probing Assumption:} Exact zero-truncation Volterra identification assumes rest-quenched probing bursts of length $\le 2L+1$ with known actuation $u(t)$ (or continuous forced excitations via our sliding weak-form variant in Section~\ref{sec:real_hardware}); purely passive unforced observational settings require extending Operator~I to steady-state fluctuation--dissipation cross-correlations or blind input deconvolution.
+\end{enumerate}
+
+%======================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+%======================================================================
+
+We presented \textbf{Pauli--Krein Ghost Tomography (\textsc{PK-GHT})}, an operator-theoretic framework for discovering, counting, reconstructing, and forecasting unobserved Hamiltonian degrees of freedom strictly from visible conservation defects. By unifying exact \texttt{sinc}-discrete-gradient weak-form Volterra identification, Bernstein--Widder/Krein indefinite Hankel spectral separation, minimal-rank Kung symplectic RTS smoothing, and coercive energy-conserving port-Hamiltonian rollouts, \textsc{PK-GHT} achieves $100.0\%$ exact dark counting behind 500-mode thermal baths, reconstructs completely occluded 0-pixel dark bodies directly from raw 3D MuJoCo \texttt{DINOv2} video at $R^2=0.9827$ ($+106.0$\,pp over 1-body pHS), accelerates non-Abelian catalyst-switch discovery by $7.87\times$ over GP-UCB, and passes $12/12$ real physical hardware gates across Silverbox ($0$ FP, $0.965$\,mV), Coupled Electric Drives ($\hat{n}_{\mathrm{dark}}=1$, $R^2=0.9425$), full-scale F-16 Ground Vibration Test (100\% hidden wingtip pure-force $a_2$ $R^2=0.7719$, dark+vis $v_2$ $+38.8$\,pp, wing forecast $0.9074$), and EMPS Stribeck friction stress testing ($17.08 \to 8.59$\,mm) while transparently delineating both its weak-coupling and non-smooth friction boundaries. Code, tests, and archived JSON logs are released under Apache-2.0 at \url{https://github.com/Tuafo/pauli-ghost-tomography}.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+%======================================================================
+\appendix
+\section{Implementation Details, Per-Seed Metrics, and Compute Footprint}
+\label{app:details}
+%======================================================================
+
+\paragraph{Compute Footprint and Reproducibility.}
+{\sloppy All GPU experiments ran on a single consumer/datacenter GPU with peak VRAM $0.78$\,GB (500-mode Debye bath, 2D \texttt{DINOv2}, and non-Abelian catalyst suite on $1\times$ NVIDIA L4, total wall time $328.8$\,s), $0.72$\,GB (3D MuJoCo occluded benchmark + 36-cell analytical phase diagram on $1\times$ NVIDIA L4 with headless \texttt{MUJOCO\_GL=egl}, merged with the complete $5/5$-frequency real-\texttt{DINOv2} MuJoCo detuning sweep in $636.5$\,s via \texttt{--only-mujoco-sweep --merge-into}, combined wall time $1491.2$\,s, \texttt{budget\_\allowbreak exhausted=false}), and $0.02$\,GB (four live physical hardware benchmarks from \texttt{nonlinearbenchmark.org}, wall time $157.8$\,s, \texttt{synthetic\_\allowbreak smoke=false}, $12/12$ gates PASS). No backpropagation is performed through \texttt{facebook/dinov2-small} or through any dynamical operator; only the baseline neural \texttt{MLP} comparators use Adam gradient descent. All CPU-only offline unit and smoke tests execute with zero HuggingFace network downloads (\texttt{tests/test\_\allowbreak smoke.py}, \texttt{tests/test\_\allowbreak mujoco\_\allowbreak smoke.py}, and \texttt{tests/test\_\allowbreak hardware\_\allowbreak smoke.py}).\par}
+
+\paragraph{Key Hyperparameters.}
+Strong-form Volterra: $L=35$, $P=24$ RFF features in the 500-mode Debye benchmark ($L=28$, $P=16$ in the non-Abelian catalyst benchmark), $\omega_{\mathrm{scale}}=1.1$, $c_\alpha=2.0$, $\ell_0=2$. Weak-form Volterra (2D \texttt{DINOv2}, 3D MuJoCo, and Detuning Sweep): $L=42$ ($2L=84$ lags, core $72$ lags passed to Operator~II), Hann test window $W=20$ ($125.4\times$ noise attenuation), $\lambda_{m0}=0.02$, Sobolev smoothness $\lambda_{d2}=30.0$, $c_\alpha=3.4$, passive damping QP $\diag(\Gamma_v)\ge 0$. MP-FOBI visual tracker: $16\times 16$ patch grid, $\kappa_{\mathrm{MP}}=6.0$, $r_{\max}=6$ (2D video) / $r_{\max}=4$ with 2-pass self-excluded radii $(0.38,0.42)$ (3D MuJoCo), $5\times 5$ Viterbi transition penalty $\lambda_{\mathrm{move}}=0.035$.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Per-Seed Breakdown of Real-\texttt{DINOv2} 3D MuJoCo Benchmark ($r_\omega=1.0, k_{\mathrm{dark}}=2.15$):} Consistent performance across all 3 independent seeds with $0$ false positives and $\mathrm{AUROC}=1.000$.}
+\label{tab:app_mujoco_seeds}
+\small
+\setlength{\tabcolsep}{5pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+\textbf{Seed} & \textbf{Pose $R^2$} & \textbf{Est.\ $\sigma_q$} & \textbf{Dark Score} & \textbf{Off-Cam $R^2$} & \textbf{PK 100-Step $R^2$} & \textbf{1B / MLP $R^2$} \\
+\midrule
+0 & 0.9962 & 0.0111 & 3.195 & 0.9791 & 0.9673 & $-0.0678$ / $0.5665$ \\
+1 & 0.9966 & 0.0112 & 3.446 & 0.9820 & 0.9839 & $-0.2361$ / $0.4631$ \\
+2 & 0.9946 & 0.0131 & 3.082 & 0.9870 & 0.9904 & $+0.0641$ / $0.4319$ \\
+\midrule
+\textbf{Mean} & \textbf{0.9958} & \textbf{0.0118} & \textbf{3.241} & \textbf{0.9827} & \textbf{0.9805} & \textbf{$-0.0799$ / $0.4872$} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\end{document}
