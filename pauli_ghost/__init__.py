@@ -77,6 +77,24 @@ from .real_hardware import (
     run_f16_benchmark,
     run_silverbox_benchmark,
 )
+from .passive_fdt import (
+    PassiveFDTFit,
+    PassiveFDTGhostTomography,
+    PassiveThermalBathEnv,
+    compute_auroc,
+    psd_peak_baseline_score,
+    unsigned_hankel_svd_score,
+)
+from .nonsmooth_contact import (
+    NonSmoothContactResult,
+    NonSmoothFrictionBasis,
+    NonSmoothFrictionOperatorI,
+    PassiveContactPHS,
+    StickSlipDarkEnv,
+    reconstruct_dark_stick_slip,
+    rts_contact_smoother,
+    run_live_emps_contact_benchmark,
+)
 
 try:
     from .mujoco_occluded import (
@@ -140,6 +158,20 @@ __all__ = [
     "run_emps_benchmark",
     "run_f16_benchmark",
     "run_silverbox_benchmark",
+    "PassiveFDTFit",
+    "PassiveFDTGhostTomography",
+    "PassiveThermalBathEnv",
+    "compute_auroc",
+    "psd_peak_baseline_score",
+    "unsigned_hankel_svd_score",
+    "NonSmoothContactResult",
+    "NonSmoothFrictionBasis",
+    "NonSmoothFrictionOperatorI",
+    "PassiveContactPHS",
+    "StickSlipDarkEnv",
+    "reconstruct_dark_stick_slip",
+    "rts_contact_smoother",
+    "run_live_emps_contact_benchmark",
 ]
 if _HAS_MUJOCO:
     __all__.extend([

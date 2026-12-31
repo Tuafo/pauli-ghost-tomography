@@ -1,0 +1,256 @@
+\begin{thebibliography}{34}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Acary and Brogliato(2008)]{acary2008numerical}
+Vincent Acary and Bernard Brogliato.
+\newblock \emph{Numerical Methods for Nonsmooth Dynamical Systems: Applications
+  in Mechanics and Electronics}, volume~35 of \emph{Lecture Notes in Applied
+  and Computational Mechanics}.
+\newblock Springer, Berlin, Heidelberg, 2008.
+\newblock \doi{10.1007/978-3-540-75392-6}.
+
+\bibitem[Armstrong-H{\'e}louvry et~al.(1994)Armstrong-H{\'e}louvry, Dupont, and
+  Canudas~de Wit]{armstrong1994survey}
+Brian Armstrong-H{\'e}louvry, Pierre~E. Dupont, and Carlos Canudas~de Wit.
+\newblock A survey of models, analysis tools and compensation methods for the
+  control of machines with friction.
+\newblock \emph{Automatica}, 30\penalty0 (7):\penalty0 1083--1138, 1994.
+\newblock \doi{10.1016/0005-1098(94)90209-7}.
+
+\bibitem[Azizov and Iokhvidov(1989)]{azizov1989linear}
+Tomas~Ya. Azizov and Iosif~S. Iokhvidov.
+\newblock \emph{Linear Operators in Spaces with an Indefinite Metric}.
+\newblock Pure and Applied Mathematics. John Wiley \& Sons, Chichester, 1989.
+
+\bibitem[Bernstein(1929)]{bernstein1929fonctions}
+Serge Bernstein.
+\newblock Sur les fonctions absolument monotones.
+\newblock \emph{Acta Mathematica}, 52:\penalty0 1--66, 1929.
+\newblock \doi{10.1007/BF02592679}.
+
+\bibitem[Bogn{\'a}r(1974)]{bognar1974indefinite}
+J{\'a}nos Bogn{\'a}r.
+\newblock \emph{Indefinite Inner Product Spaces}, volume~78 of \emph{Ergebnisse
+  der Mathematik und ihrer Grenzgebiete}.
+\newblock Springer-Verlag, Berlin, Heidelberg, 1974.
+\newblock \doi{10.1007/978-3-642-65567-8}.
+
+\bibitem[Branch et~al.(1999)Branch, Coleman, and Li]{branch1999subspace}
+Mary~Ann Branch, Thomas~F. Coleman, and Yuying Li.
+\newblock A subspace, interior, and conjugate gradient method for large-scale
+  bound-constrained minimization problems.
+\newblock \emph{SIAM Journal on Scientific Computing}, 21\penalty0
+  (1):\penalty0 1--23, 1999.
+\newblock \doi{10.1137/S1064827595289108}.
+
+\bibitem[Brunton et~al.(2016)Brunton, Proctor, and
+  Kutz]{brunton2016discovering}
+Steven~L. Brunton, Joshua~L. Proctor, and J.~Nathan Kutz.
+\newblock Discovering governing equations from data by sparse identification of
+  nonlinear dynamical systems.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 113\penalty0
+  (15):\penalty0 3932--3937, 2016.
+\newblock \doi{10.1073/pnas.1517384113}.
+
+\bibitem[Chorin et~al.(2000)Chorin, Hald, and Kupferman]{chorin2000optimal}
+Alexandre~J. Chorin, Ole~H. Hald, and Raz Kupferman.
+\newblock Optimal prediction and the {Mori--Zwanzig} representation of
+  irreversible processes.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 97\penalty0
+  (7):\penalty0 2968--2973, 2000.
+\newblock \doi{10.1073/pnas.97.7.2968}.
+
+\bibitem[Cranmer et~al.(2020)Cranmer, Greydanus, Hoyer, Battaglia, Spergel, and
+  Ho]{cranmer2020lagrangian}
+Miles Cranmer, Sam Greydanus, Stephan Hoyer, Peter Battaglia, David Spergel,
+  and Shirley Ho.
+\newblock Lagrangian neural networks, 2020.
+
+\bibitem[Goulart(2026)]{goulart2026pauli}
+Thiago Maceno~Rocha Goulart.
+\newblock {Pauli--Krein} ghost tomography: Spectral discovery and symplectic
+  reconstruction of unobserved {Hamiltonian} bodies from visible conservation
+  defects, December 2026.
+\newblock URL \url{https://doi.org/10.5281/zenodo.25806018}.
+\newblock Companion Paper 1 (Concept DOI: 10.5281/zenodo.25806017).
+
+\bibitem[Greydanus et~al.(2019)Greydanus, Dzamba, and
+  Yosinski]{greydanus2019hamiltonian}
+Samuel Greydanus, Misko Dzamba, and Jason Yosinski.
+\newblock Hamiltonian neural networks.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, volume~32, pages 15353--15363, 2019.
+\newblock arXiv:1906.01563.
+
+\bibitem[Hairer et~al.(2006)Hairer, Lubich, and Wanner]{hairer2006geometric}
+Ernst Hairer, Christian Lubich, and Gerhard Wanner.
+\newblock \emph{Geometric Numerical Integration: Structure-Preserving
+  Algorithms for Ordinary Differential Equations}, volume~31 of \emph{Springer
+  Series in Computational Mathematics}.
+\newblock Springer, Berlin, Heidelberg, 2nd edition, 2006.
+\newblock \doi{10.1007/3-540-30666-8}.
+
+\bibitem[Ho and K{\'a}lm{\'a}n(1966)]{ho1966effective}
+B.~L. Ho and Rudolf~E. K{\'a}lm{\'a}n.
+\newblock Effective construction of linear state-variable models from
+  input/output functions.
+\newblock \emph{Regelungstechnik}, 14\penalty0 (1--12):\penalty0 545--548,
+  1966.
+\newblock \doi{10.1524/auto.1966.14.112.545}.
+
+\bibitem[James et~al.(1995)James, Carne, and Lauffer]{james1995natural}
+George~H. James, Thomas~G. Carne, and James~P. Lauffer.
+\newblock The natural excitation technique ({NExT}) for modal parameter
+  extraction from operating structures.
+\newblock \emph{Modal Analysis: The International Journal of Analytical and
+  Experimental Modal Analysis}, 10\penalty0 (4):\penalty0 260--277, 1995.
+
+\bibitem[Janot et~al.(2019)Janot, Gautier, and Brunot]{janot2019emps}
+Alexandre Janot, Maxime Gautier, and Mathieu Brunot.
+\newblock Data set and reference models of {EMPS}.
+\newblock In \emph{Proceedings of the Workshop on Nonlinear System
+  Identification Benchmarks}, Eindhoven, The Netherlands, 2019.
+\newblock Nonlinear System Identification Benchmarks (nonlinearbenchmark.org).
+
+\bibitem[Krein and Langer(1977)]{krein1977fortsetzungsprobleme}
+M.~G. Krein and H.~Langer.
+\newblock {\"U}ber einige {Fortsetzungsprobleme}, die eng mit der {Theorie}
+  hermitescher {Operatoren} im {Raume} {$\Pi_\kappa$} zusammenh{\"a}ngen. {I}.
+  {Einige} {Funktionenklassen} und ihre {Darstellungen}.
+\newblock \emph{Mathematische Nachrichten}, 77:\penalty0 187--236, 1977.
+\newblock \doi{10.1002/mana.19770770116}.
+
+\bibitem[Kubo(1966)]{kubo1966fluctuation}
+Ryogo Kubo.
+\newblock The fluctuation-dissipation theorem.
+\newblock \emph{Reports on Progress in Physics}, 29\penalty0 (1):\penalty0
+  255--284, 1966.
+\newblock \doi{10.1088/0034-4885/29/1/306}.
+
+\bibitem[Kung(1978)]{kung1978identification}
+Sun-Yuan Kung.
+\newblock A new identification and model reduction algorithm via singular value
+  decomposition.
+\newblock In \emph{Proceedings of the 12th Asilomar Conference on Circuits,
+  Systems and Computers}, pages 705--714, Pacific Grove, CA, 1978.
+
+\bibitem[Leimkuhler and Matthews(2013)]{leimkuhler2013rational}
+Benedict Leimkuhler and Charles Matthews.
+\newblock Rational construction of stochastic numerical methods for molecular
+  sampling.
+\newblock \emph{Applied Mathematics Research eXpress}, 2013\penalty0
+  (1):\penalty0 34--56, 2013.
+\newblock \doi{10.1093/amrx/abs010}.
+
+\bibitem[Messenger and Bortz(2021)]{messenger2021weak}
+Daniel~A. Messenger and David~M. Bortz.
+\newblock Weak {SINDy}: {Galerkin}-based data-driven model selection.
+\newblock \emph{Multiscale Modeling \& Simulation}, 19\penalty0 (3):\penalty0
+  1474--1497, 2021.
+\newblock \doi{10.1137/20M1343166}.
+
+\bibitem[Moreau(1988)]{moreau1988unilateral}
+Jean-Jacques Moreau.
+\newblock Unilateral contact and dry friction in finite freedom dynamics.
+\newblock In Jean-Jacques Moreau and P.~D. Panagiotopoulos, editors,
+  \emph{Nonsmooth Mechanics and Applications}, volume 302 of \emph{CISM
+  International Centre for Mechanical Sciences, Courses and Lectures}, pages
+  1--82. Springer, Vienna, 1988.
+\newblock \doi{10.1007/978-3-7091-2624-0_1}.
+
+\bibitem[Mori(1965)]{mori1965transport}
+Hazime Mori.
+\newblock Transport, collective motion, and {Brownian} motion.
+\newblock \emph{Progress of Theoretical Physics}, 33\penalty0 (3):\penalty0
+  423--455, 1965.
+\newblock \doi{10.1143/PTP.33.423}.
+
+\bibitem[Noether(1918)]{noether1918invariante}
+Emmy Noether.
+\newblock Invariante {Variationsprobleme}.
+\newblock \emph{Nachrichten von der Gesellschaft der Wissenschaften zu
+  G{\"o}ttingen, Mathematisch-Physikalische Klasse}, pages 235--257, 1918.
+\newblock English translation: Transport Theory and Statistical Physics,
+  1(3):186--207, 1971, doi:10.1080/00411457108231446, arXiv:physics/0503066.
+
+\bibitem[Peeters and De~Roeck(1999)]{peeters1999reference}
+Bart Peeters and Guido De~Roeck.
+\newblock Reference-based stochastic subspace identification for output-only
+  modal analysis.
+\newblock \emph{Mechanical Systems and Signal Processing}, 13\penalty0
+  (6):\penalty0 855--878, 1999.
+\newblock \doi{10.1006/mssp.1999.1249}.
+
+\bibitem[Rauch et~al.(1965)Rauch, Tung, and Striebel]{rauch1965maximum}
+Herbert~E. Rauch, Fang-Wu Tung, and Charlotte~T. Striebel.
+\newblock Maximum likelihood estimates of linear dynamic systems.
+\newblock \emph{AIAA Journal}, 3\penalty0 (8):\penalty0 1445--1450, 1965.
+\newblock \doi{10.2514/3.3166}.
+
+\bibitem[Schoukens and Ljung(2019)]{schoukens2019nonlinear}
+Johan Schoukens and Lennart Ljung.
+\newblock Nonlinear system identification: A user-oriented road map.
+\newblock \emph{IEEE Control Systems Magazine}, 39\penalty0 (6):\penalty0
+  28--99, 2019.
+\newblock \doi{10.1109/MCS.2019.2938121}.
+\newblock arXiv:1902.00683.
+
+\bibitem[Stribeck(1902)]{stribeck1902wesentlichen}
+Richard Stribeck.
+\newblock Die wesentlichen {Eigenschaften} der {Gleit-} und {Rollenlager}.
+\newblock \emph{Zeitschrift des Vereines Deutscher Ingenieure}, 46:\penalty0
+  1341--1348, 1432--1438, 1463--1470, 1902.
+
+\bibitem[Takens(1981)]{takens1981detecting}
+Floris Takens.
+\newblock Detecting strange attractors in turbulence.
+\newblock In David Rand and Lai-Sang Young, editors, \emph{Dynamical Systems
+  and Turbulence, Warwick 1980}, volume 898 of \emph{Lecture Notes in
+  Mathematics}, pages 366--381. Springer, Berlin, Heidelberg, 1981.
+\newblock \doi{10.1007/BFb0091924}.
+
+\bibitem[Uhlenbeck and Ornstein(1930)]{uhlenbeck1930theory}
+George~E. Uhlenbeck and Leonard~S. Ornstein.
+\newblock On the theory of the {Brownian} motion.
+\newblock \emph{Physical Review}, 36\penalty0 (5):\penalty0 823--841, 1930.
+\newblock \doi{10.1103/PhysRev.36.823}.
+
+\bibitem[van~der Schaft and Jeltsema(2014)]{vanderschaft2014port}
+Arjan van~der Schaft and Dimitri Jeltsema.
+\newblock Port-{Hamiltonian} systems theory: An introductory overview.
+\newblock \emph{Foundations and Trends in Systems and Control}, 1\penalty0
+  (2--3):\penalty0 173--378, 2014.
+\newblock \doi{10.1561/2600000002}.
+
+\bibitem[Welch(1967)]{welch1967use}
+Peter~D. Welch.
+\newblock The use of fast {Fourier} transform for the estimation of power
+  spectra: A method based on time averaging over short, modified periodograms.
+\newblock \emph{IEEE Transactions on Audio and Electroacoustics}, 15\penalty0
+  (2):\penalty0 70--73, 1967.
+\newblock \doi{10.1109/TAU.1967.1161901}.
+
+\bibitem[Widder(1941)]{widder1941laplace}
+David~Vernon Widder.
+\newblock \emph{The Laplace Transform}, volume~6 of \emph{Princeton
+  Mathematical Series}.
+\newblock Princeton University Press, Princeton, NJ, 1941.
+
+\bibitem[Zhong et~al.(2020)Zhong, Dey, and Chakraborty]{zhong2020symplectic}
+Yaofeng~Desmond Zhong, Biswadip Dey, and Amit Chakraborty.
+\newblock Symplectic {ODE-Net}: Learning {Hamiltonian} dynamics with control.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2020.
+\newblock arXiv:1909.12077.
+
+\bibitem[Zwanzig(1961)]{zwanzig1961memory}
+Robert Zwanzig.
+\newblock Memory effects in irreversible thermodynamics.
+\newblock \emph{Physical Review}, 124\penalty0 (4):\penalty0 983--992, 1961.
+\newblock \doi{10.1103/PhysRev.124.983}.
+
+\end{thebibliography}

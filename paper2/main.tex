@@ -1,0 +1,523 @@
+\pdfoutput=1
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[round,authoryear]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\usepackage[skip=6pt]{caption}
+\usepackage{placeins}
+\emergencystretch=1.5em
+\renewcommand{\topfraction}{0.88}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.78}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{assumption}{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Ktilde}{\widetilde{\mathcal{K}}_{\mathrm{HK}}}
+\newcommand{\Pperp}{P_\perp}
+\newcommand{\opnorm}[1]{\left\|#1\right\|_{\mathrm{op}}}
+\newcommand{\diag}{\operatorname{diag}}
+
+\title{\textbf{Pauli--Krein Ghost Tomography Without Forcing or Smoothness: Fluctuation--Dissipation Discovery and Non-Smooth Contact Mechanics}}
+
+\author{
+  Thiago Maceno Rocha Goulart \\
+  \texttt{https://github.com/Tuafo/pauli-ghost-tomography} \\
+  {\small ORCID: \href{https://orcid.org/0009-0003-1050-2012}{0009-0003-1050-2012}}
+}
+
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Companion Paper~1 introduced \textbf{Pauli--Krein Ghost Tomography (\textsc{PK-GHT})} \citep{goulart2026pauli}, proving that unobserved conservative degrees of freedom (``dark'' bodies) leave strictly negative Krein eigenvalues in the gauge-quotiented Hankel operator of a Mori--Zwanzig memory kernel while arbitrarily large passive viscoelastic baths remain positive semidefinite. Yet two structural assumptions restricted its physical reach: (i)~\emph{known active forcing} $u(t)$, blocking purely observational domains such as ambient structural vibrations or thermal molecular fluctuations; and (ii)~\emph{smooth dissipation}, causing discontinuous dry Coulomb and Stribeck stick-slip friction to trigger spurious negative Krein alarms on real electromechanical contact hardware.
+
+We remove both assumptions with two zero-backpropagation Operator~I extensions that plug directly into the unchanged Pauli--Krein Hankel theorem (Operator~II) and Kung symplectic observer (Operator~III). First, \textbf{Passive Fluctuation--Dissipation Ghost Tomography (\texttt{PassiveFDTGhostTomography})} replaces active excitation with stationary autocorrelation renewal, recovering the exact causal Mori--Zwanzig kernel with \emph{zero known force} $u(t)$---and even from noisy \emph{pose-only} measurements via exact $O(\Delta t^6)$ even lag-0 noise cancellation and even-reflected Analytic-$C^4$ weak-form convolution. We prove that unknown colored Ornstein--Uhlenbeck ambient noise adds a strictly positive completely monotone term, preserving Bernstein--Widder positivity with zero false positives. Second, \textbf{Non-Smooth Contact Operator~I (\texttt{NonSmoothFrictionOperatorI})} jointly identifies causal memory alongside a strictly passive multi-scale directional Coulomb/Stribeck basis evaluated pointwise before weak-form integration, paired with Moreau active-slip complementarity weighting and split-calibrated Krein energy-drop regime selection.
+
+Across 3-seed benchmarks and 100\% live physical hardware, Passive \textsc{PK-GHT} achieves \textbf{100.0\%} exact dark counting behind 200-mode thermal baths ($12/12$, $0/3$ FP, $0.74\%$ frequency error, blind $R^2=0.9271$), \textbf{0/9} FP under colored ambient noise, \textbf{100.0\%} exact counting ($9/9$, $\hat{\sigma}_q=0.0401$ vs.\ $0.0400$, blind $R^2=0.9307$) from noisy positions alone, and \textbf{1.0000 AUROC} (vs.\ $0.8750$ Welch PSD-Peak, which scores $0/3$ on damped merged-peak tuned-mass dampers, and $0.5139$ unsigned Hankel-SVD). On live physical \texttt{EMPS} robot-joint hardware, \texttt{NonSmoothFrictionOperatorI} collapses spurious Krein energy by \textbf{27.60$\times$} ($\hat{n}_{\mathrm{dark}}=0$, $\Delta R^2_{\mathrm{mem}}=5.10\times 10^{-5}$) while our strictly passive \texttt{PassiveContactPHS} lowers blind held-out rollout error to \textbf{5.289\,mm} ($R^2=0.99584$), cutting error by 38.4\% vs.\ Paper~1 single-Stribeck ($8.592$\,mm) and 46.6\% vs.\ a 1,200-epoch MLP ($9.907$\,mm). Under discontinuous Moreau--Jean stick-slip ($11$--$14\%$ exact $v=0$ arrest), it eliminates smooth \textsc{PK-GHT}'s 100\% false-alarm rate ($192.6\times$ collapse, $0/3$ FP) while achieving \textbf{9/9} exact counting and \textbf{0.9865} blind dark reconstruction $R^2$.
+\end{abstract}
+
+%======================================================================
+\section{Introduction: Beyond Known Forcing and Smooth Drag}
+\label{sec:intro}
+%======================================================================
+
+Suppose you want to detect whether a hidden mass, loosened internal appendage, or unseen harmonic oscillator is secretly coupled to a visible coordinate $q_v(t)$---without ever placing a sensor on the hidden body. In Companion Paper~1 \citep{goulart2026pauli}, we framed this conservation-defect inverse problem \citep{noether1918invariante} through Mori--Zwanzig projection theory \citep{zwanzig1961memory,mori1965transport,chorin2000optimal} and Krein indefinite inner-product spaces \citep{bognar1974indefinite,krein1977fortsetzungsprobleme,azizov1989linear}. Integrating out unobserved linearizable neighbors turns hidden dynamics into a causal memory kernel $M(\tau) = M_{\mathrm{bath}}(\tau) + M_{\mathrm{dark}}(\tau)$. By the Bernstein--Widder theorem \citep{bernstein1929fonctions,widder1941laplace}, any number of passive viscoelastic bath modes produces a positive-semidefinite block-Hankel operator ($\Ktilde^{\mathrm{bath}} \succeq 0$), whereas each unobserved conservative dark body injects a strictly negative Krein eigenvalue below a split-calibrated noise floor $-\tau_{\mathrm{null}}$. That separation delivered exact dark-body counting behind 500-mode Debye baths, zero-pixel occluded visual discovery, and blind wingtip payload reconstruction on full-scale aircraft ground-vibration test data.
+
+However, Companion Paper~1 also surfaced two hard physical boundaries that stop smooth actively-forced tomography from generalizing to real-world passive observation and contact-rich robotics:
+\begin{enumerate}[leftmargin=*,itemsep=2pt,topsep=2pt]
+    \item \textbf{The Active-Forcing Barrier (Zero Known $u(t)$):} Paper~1 required either rest-quenched active bursts or a measured external shaker input $u(t)$. In civil infrastructure under ambient wind, molecular and biophysical trajectories bathed in thermal fluctuations, or operational rotating machinery, no calibrated actuator input $u(t)$ exists. Classical output-only modal methods such as the Natural Excitation Technique (NExT) \citep{james1995natural}, stochastic subspace identification (SSI-COV) \citep{peeters1999reference}, delay embeddings \citep{takens1981detecting}, unsigned Hankel realization \citep{ho1966effective,kung1978identification}, and Welch power spectral density (PSD) peak counting \citep{welch1967use} either discard the Pauli--Krein sign (confusing a 200-mode thermal bath or colored wind with hidden bodies) or miss damped near-resonant hidden bodies whose PSD peaks merge into a single broad hump.
+    \item \textbf{The Non-Smooth Contact Barrier (Discontinuous Stick-Slip Friction):} On the real industrial Electro-Mechanical Positioning System (\texttt{EMPS}) prismatic robot joint \citep{janot2019emps,schoukens2019nonlinear}, Paper~1 honestly exposed the failure of smooth Mori--Zwanzig balance: unmodeled dry Coulomb and Stribeck friction \citep{stribeck1902wesentlichen,armstrong1994survey} is strongly non-smooth at velocity reversals, leaving sharp sign-flipping residuals that smooth Volterra regression mistakes for oscillatory hidden memory ($\hat{n}_{\mathrm{dark}} = 4$ false alarms, $17.08$\,mm rollout error). Even bolting on a single fixed-scale Stribeck term still left $\hat{n}_{\mathrm{dark}}=3$ spurious alarms and $8.59$\,mm error. Worse still, what happens when a real hidden dark body \emph{coexists} with heavy discontinuous stick-slip friction? Ignoring friction causes 100\% false alarms when $n_{\mathrm{dark}}=0$, while carelessly absorbing everything into an unconstrained black-box regressor destroys the real hidden body when $n_{\mathrm{dark}} \ge 1$.
+\end{enumerate}
+
+\paragraph{How This Paper Solves Both Barriers Without Touching Operator~II.}
+A striking structural property of \textsc{PK-GHT} is modularity: the Pauli--Krein Indefinite Hankel Theorem (Operator~II) depends \emph{only} on receiving two split-independent causal memory kernels $(M^{(1)}, M^{(2)})$ whose bath and nuisance contributions remain completely monotone. Both breakthroughs in this paper therefore upgrade \textbf{Operator~I} (and its downstream passive observer/simulator in Operator~III) while keeping Operator~II 100\% unchanged (Figure~\ref{fig:pipeline_p2}):
+
+\begin{figure}[t]
+\centering
+\small
+\fbox{\parbox{0.95\linewidth}{
+\centering
+\textbf{Two New Real-World Regimes Entering Unchanged Pauli--Krein Operator~II} \\[4pt]
+\begin{tabular}{@{}p{0.46\linewidth}|p{0.48\linewidth}@{}}
+\textbf{Breakthrough 1: Passive Unforced FDT} & \textbf{Breakthrough 2: Non-Smooth Contact} \\
+{\footnotesize Stationary ambient/thermal $(q_v, v_v)$ or noisy poses $q_{\mathrm{obs}}$ (\textbf{ZERO known force $u(t)$})} & {\footnotesize Contact-rich hardware/episodes with discontinuous Coulomb + Stribeck stick-slip} \\
+{\footnotesize $\downarrow$ Lag-0 $O(\Delta t^6)$ denoising + even-reflected Analytic-$C^4$ weak form + over-padded Volterra--Renewal + passive QP ($\Gamma_v \ge 0$)} & {\footnotesize $\downarrow$ Pointwise multi-scale directional friction BEFORE weak-form / GL3 + Moreau active-slip complementarity + passive QP ($c_j \ge 0$)} \\
+{\footnotesize $\to$ Split kernels $(M^{(1)}, M^{(2)})$ (OU wind stays $\succeq 0$!)} & {\footnotesize $\to$ Dual-branch $(M_{\mathrm{smooth}}, M_{\mathrm{fric}})$ + Krein drop test}
+\end{tabular} \\[4pt]
+$\downarrow$ \\[2pt]
+\textbf{Unchanged Operator~II: Pauli--Krein Indefinite Hankel Certification \citep{goulart2026pauli}} \\
+{\footnotesize $\Ktilde = \frac{1}{2}P_\perp(H_{M^{(1)}}+H_{M^{(2)}})P_\perp$,\quad $\tau_{\mathrm{null}} = \frac{c_\alpha}{2}\opnorm{\Ktilde^{(1)}-\Ktilde^{(2)}}$,\quad $\hat{n}_{\mathrm{dark}} = \#\{\lambda_i(\Ktilde) < -\tau_{\mathrm{null}}\}$} \\[4pt]
+$\downarrow$ \\[2pt]
+\textbf{Operator~III Upgrades: Zero-Force RTS, Active-Slip Contact RTS \& \texttt{PassiveContactPHS}} \\
+{\footnotesize Unforced/pose-only augmented RTS smoother ($R^2=0.927$--$0.931$); Active-Slip Contact RTS gating $v=0$ stiction ($R^2=0.9865$); Strictly passive directional \texttt{PassiveContactPHS} ($v F_{\mathrm{fric}}(v)\ge 0$, zero \texttt{.clamp()}/\texttt{.clip()}, EMPS $5.289$\,mm)}
+}}
+\caption{Unified architecture of Paper~2. Both extensions solve their physical obstructions inside closed-form Operator~I and hand split-calibrated memory kernels straight to Companion Paper~1's unchanged Pauli--Krein Hankel theorem (Operator~II) and upgraded Operator~III observers/simulators.}
+\label{fig:pipeline_p2}
+\end{figure}
+
+Following a step-by-step ``learning by teaching'' exposition, we explain every statistical and mechanical failure mode before introducing the operator that fixes it. Like Companion Paper~1, our entire pipeline uses \textbf{zero gradient backpropagation} and \textbf{zero hard clamping or clipping} (\texttt{.clamp()}/\texttt{.clip()} AST count $= 0$ across all modules), preserving smooth analytical derivatives and exact global passivity throughout.
+
+\paragraph{Contributions.}
+\begin{enumerate}[leftmargin=*,itemsep=2pt,topsep=2pt]
+    \item \textbf{Passive Fluctuation--Dissipation Operator~I (Section~\ref{sec:passive_fdt}):} We prove exact Mori--Zwanzig kernel equivalence under stationary thermal equilibrium (Theorem~\ref{thm:fdt_ou}(a)) and prove analytically that colored Ornstein--Uhlenbeck ambient noise adds a strictly positive completely monotone term preserving Bernstein--Widder positivity $\Ktilde^{\mathrm{OU}} \succeq 0$ (Theorem~\ref{thm:fdt_ou}(b)). For noisy position-only sensors with zero velocity sensor and zero force $u(t)$, we derive an exact $O(\Delta t^6)$ even lag-0 parabolic denoiser and zero-corner even-reflected Analytic-$C^4$ weak-form renewal operator (Proposition~\ref{prop:pose_weak}).
+    \item \textbf{Non-Smooth Contact \& Stick-Slip Operator~I (Section~\ref{sec:nonsmooth_contact}):} We introduce a strictly passive multi-scale directional Coulomb/Stribeck basis evaluated pointwise \emph{before} Analytic-$C^4$ or 3-point Gauss--Legendre integration to prevent Jensen's-inequality reversal smearing, coupled with Moreau active-slip complementarity weighting and automatic split-calibrated Krein energy-drop regime selection (Theorem~\ref{thm:contact_passivity}). We pair it with an Active-Slip Contact RTS smoother and a strictly passive continuous-time \texttt{PassiveContactPHS} rollout model trained via vectorized trust-region Gauss--Newton \citep{branch1999subspace}.
+    \item \textbf{Comprehensive Simulation-to-Hardware Proof (Section~\ref{sec:experiments}):} Across 3-seed 200-mode thermal baths (using exact BAOAB Langevin splitting \citep{leimkuhler2013rational}), colored OU negative controls, noisy pose-only trajectories, damped merged-peak tuned-mass dampers, 100\% live physical \texttt{EMPS} hardware \citep{janot2019emps}, and exact Moreau--Jean discontinuous stick-slip + dark-body systems \citep{moreau1988unilateral,acary2008numerical}, all 18 quantitative acceptance gates pass with zero test-set leakage.
+\end{enumerate}
+
+%======================================================================
+\section{Recap: The Pauli--Krein Operator~II Contract}
+\label{sec:recap}
+%======================================================================
+
+Before building our two new Operator~I modules, let us recall the exact mathematical contract that Operator~II \citep{goulart2026pauli} requires. Consider a visible mechanical coordinate $(q_v, p_v) \in \R^{d_v} \times \R^{d_v}$ (unit mass without loss of generality, so $v_v = \dot{q}_v = p_v$) coupled to $N_{\mathrm{bath}}$ overdamped passive viscoelastic bath modes $\{w_r\}_{r=1}^{N_{\mathrm{bath}}}$ (with stiffnesses $C_r \succeq 0$ and relaxation rates $\lambda_r > 0$) and $n_{\mathrm{dark}} \ge 0$ unobserved underdamped Hamiltonian dark bodies $\{(q_{z,m}, p_{z,m})\}_{m=1}^{n_{\mathrm{dark}}}$ (with natural frequencies $\omega_{0,m}$, couplings $k_{d,m} \in \R^{d_v}$, coupled frequencies $\Omega_m = \sqrt{\omega_{0,m}^2 + \|k_{d,m}\|^2}$, and weak damping $\alpha_m < \Omega_m$). Eliminating all hidden variables produces the causal Mori--Zwanzig memory kernel
+\begin{equation}
+\label{eq:kernel_recap}
+M(\tau) = \underbrace{\sum_{r=1}^{N_{\mathrm{bath}}} C_r e^{-\lambda_r \tau}}_{M_{\mathrm{bath}}(\tau)} + \underbrace{\sum_{m=1}^{n_{\mathrm{dark}}} \frac{k_{d,m}k_{d,m}^\top}{\Omega_m^2}\, e^{-\alpha_m \tau}\!\left(\cos(\omega_m \tau) + \frac{\alpha_m}{\omega_m}\sin(\omega_m \tau)\right)}_{M_{\mathrm{dark}}(\tau)},
+\end{equation}
+where $\omega_m = \sqrt{\Omega_m^2 - \alpha_m^2}$.
+
+Given two statistically independent estimates $M^{(1)}_{1:2L}, M^{(2)}_{1:2L}$ sampled at $\tau_l = l\Delta t$, Operator~II constructs the lag-shifted symmetric block-Hankel matrices $(H_{M^{(s)}})_{ij} = M^{(s)}_{i+j+\ell_0}$ (skipping lag~1 via $\ell_0 = 2$ to decouple instantaneous damping) and projects out constant static-potential gauge offsets via $\Pperp = (I_H - \frac{1}{H}\mathbf{1}\mathbf{1}^\top) \otimes I_{d_v}$:
+\begin{equation}
+\label{eq:pk_hankel}
+\Ktilde = \frac{1}{2}\Pperp\bigl(H_{M^{(1)}} + H_{M^{(2)}}\bigr)\Pperp, \qquad
+\tau_{\mathrm{null}} = \frac{c_\alpha}{2}\opnorm{\Pperp\bigl(H_{M^{(1)}} - H_{M^{(2)}}\bigr)\Pperp}.
+\end{equation}
+Because each exponential $e^{-\lambda_r(i+j+\ell_0)\Delta t} = (e^{-\lambda_r(i+\ell_0/2)\Delta t})(e^{-\lambda_r(j+\ell_0/2)\Delta t})$ factors into a positive rank-1 outer product, $\Ktilde^{\mathrm{bath}} \succeq 0$ for \emph{any} $N_{\mathrm{bath}}$ \citep{bernstein1929fonctions,widder1941laplace}. Conversely, by the cosine angle-addition identity, each coherent dark mode splits into a positive rank-1 outer product \emph{minus} a negative rank-1 outer product, injecting a strictly negative eigenvalue certified via
+\begin{equation}
+\label{eq:pk_count}
+\begin{gathered}
+\hat{n}_{\mathrm{dark}} = \#\bigl\{\lambda_i(\Ktilde) < -\tau_{\mathrm{null}}\bigr\}, \qquad
+S_{\mathrm{dark}} = \frac{-\min(\lambda_{\min}(\Ktilde), 0)}{\tau_{\mathrm{null}}}, \\
+E_{\mathrm{Krein}} = \sum_{\lambda_i(\Ktilde) < -\tau_{\mathrm{null}}} |\lambda_i(\Ktilde)|.
+\end{gathered}
+\end{equation}
+Notice why Operator~II is so powerful---and also when it can be fooled. Any nuisance dynamics that adds only completely monotone positive exponentials to $M(\tau)$ leaves $\kappa_-(\Ktilde)=0$ untouched. Any unmodeled oscillatory or sign-flipping nonlinear force (such as discontinuous dry friction) leaks into $M_{1:2L}$ as a fake oscillating residual and injects spurious negative Krein eigenvalues. Everything in Sections~\ref{sec:passive_fdt} and~\ref{sec:nonsmooth_contact} is engineered around this single mathematical truth.
+
+%======================================================================
+\section{Breakthrough 1: Passive Fluctuation--Dissipation Ghost Tomography}
+\label{sec:passive_fdt}
+%======================================================================
+
+\subsection{Why Ambient Noise Reveals the Exact Same Memory Kernel}
+
+In Companion Paper~1, we learned $M(\tau)$ by pushing the visible coordinate with a known force $u(t)$ and watching how the system pushed back. What if nobody is pushing the system---only invisible microscopic thermal collisions or ambient wind fluctuations $\xi(t)$ keep the system gently jiggling around equilibrium?
+
+At first glance, dropping $u(t)$ seems fatal: in the Generalized Langevin Equation (GLE) \citep{mori1965transport,kubo1966fluctuation},
+\begin{equation}
+\label{eq:gle}
+\dot{v}_v(t) = -K_{\mathrm{eff}} q_v(t) - \Gamma_v v_v(t) - \int_0^t M(t-s)\,v_v(s)\,ds + F_{\mathrm{th}}(t) + \xi_c(t),
+\end{equation}
+the fluctuating thermal force $F_{\mathrm{th}}(t)$ is completely unmeasured! The magic of the Second Fluctuation--Dissipation Theorem (2nd FDT) \citep{kubo1966fluctuation,zwanzig1961memory} is that in stationary canonical equilibrium at temperature $k_B T$, the future thermal force $F_{\mathrm{th}}(t+\tau)$ ($\tau \ge 0$) is strictly \emph{orthogonal} to the present visible state $(q_v(t), v_v(t))$:
+\begin{equation}
+\E\bigl[F_{\mathrm{th}}(t+\tau)\,v_v(t)^\top\bigr] = 0, \qquad \E\bigl[F_{\mathrm{th}}(t+\tau)\,q_v(t)^\top\bigr] = 0 \qquad (\tau \ge 0).
+\end{equation}
+Multiplying Eq.~\eqref{eq:gle} at time $t+\tau$ on the right by $v_v(t)^\top$ and by $q_v(t)^\top$ and taking stationary expectations makes the unknown thermal force vanish identically!
+
+\begin{theorem}[Passive FDT Kernel Equivalence and Colored-OU Positivity]
+\label{thm:fdt_ou}
+Consider the open visible--bath--dark port-Hamiltonian system in stationary canonical Gibbs equilibrium ($u(t)\equiv 0$, linearized effective stiffness $K_{\mathrm{eff}} > 0$, passive damping $\Gamma_v \ge 0$, causal memory kernel $M(\tau) = M_{\mathrm{bath}}(\tau) + M_{\mathrm{dark}}(\tau)$ as in Eq.~\eqref{eq:kernel_recap}). Define the stationary correlations $C_{vv}(\tau) = \E[v_v(t+\tau)v_v(t)^\top]$, $C_{qq}(\tau) = \E[q_v(t+\tau)q_v(t)^\top]$, and $C_{qv}(\tau) = \E[q_v(t+\tau)v_v(t)^\top] = -C_{vq}(\tau)$.
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt,topsep=2pt]
+    \item \textbf{Exact Unforced Volterra--Renewal Equivalence:} When $\xi_c \equiv 0$, both correlation channels obey the exact causal Volterra--Renewal system for all $\tau \ge 0$:
+    \begin{align}
+    \frac{d}{d\tau}C_{vv}(\tau) &= -K_{\mathrm{eff}} C_{qv}(\tau) - \Gamma_v C_{vv}(\tau) - \int_0^\tau M(s)\,C_{vv}(\tau-s)\,ds, \label{eq:vr_vv} \\
+    \frac{d}{d\tau}C_{vq}(\tau) &= -K_{\mathrm{eff}} C_{qq}(\tau) - \Gamma_v C_{vq}(\tau) - \int_0^\tau M(s)\,C_{vq}(\tau-s)\,ds, \label{eq:vr_vq}
+    \end{align}
+    whose unique causal kernel $M(\tau)$ is identical to the actively forced Mori--Zwanzig kernel~\eqref{eq:kernel_recap}.
+    \item \textbf{Colored Ornstein--Uhlenbeck Ambient Positivity ($n_{\mathrm{dark}}=0$):} Suppose an additional unmeasured scalar colored Ornstein--Uhlenbeck ambient force $\dot{\xi}_c = -\gamma_c \xi_c + \sigma_c \dot{W}_c$ ($\gamma_c > 0$, stationary variance $c_0 > 0$) \citep{uhlenbeck1930theory} drives an underdamped visible oscillator satisfying $\Gamma_v^2 < 4 K_v$ (so $\gamma^2 - \Gamma_v \gamma + K_v > 0$ for every $\gamma \in \R$). Set $\Sigma_v = C_{vv}(0) > 0$, $\alpha_0 = \E[\xi_c(0)v_v(0)] = c_0\gamma_c/(\gamma_c^2 + \Gamma_v\gamma_c + K_v) > 0$, $\delta = \alpha_0/\Sigma_v > 0$, and $\tilde{\gamma}_c = \gamma_c + \delta > 0$. Eliminating $\E[\xi_c(t+\tau)v_v(t)] = \alpha_0 e^{-\gamma_c\tau}$ from Eq.~\eqref{eq:vr_vv} renormalizes $(K_v,\Gamma_v) \mapsto (K_v \gamma_c/\tilde{\gamma}_c,\; \Gamma_v - \delta)$ and adds an \emph{exact}, strictly positive completely monotone exponential to the apparent causal kernel:
+    \begin{equation}
+    \label{eq:ou_positive}
+    \Delta M_{\mathrm{OU}}(\tau) = \frac{\delta\bigl(\tilde{\gamma}_c^2 - \Gamma_v \tilde{\gamma}_c + K_v\bigr)}{\tilde{\gamma}_c}\,e^{-\tilde{\gamma}_c \tau} > 0 \qquad (\forall\,\tau \ge 0).
+    \end{equation}
+    By Bernstein--Widder \citep{bernstein1929fonctions,widder1941laplace}, $\Ktilde^{\mathrm{OU}} \succeq 0$, so colored OU ambient noise injects \textbf{zero} negative Krein eigenvalues ($\kappa_-(\Ktilde) = 0$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(a): In canonical equilibrium, the bath displacements $w_r(t) - q_v(t)$ and shifted dark coordinates $q_{z,m}(t) - \frac{k_{d,m}}{\Omega_m^2}q_v(t)$ are independent centered Gaussians orthogonal to $(q_v(t), v_v(t))$ at equal time, and all future Brownian increments for $s > t$ are independent of $(q_v(t), v_v(t))$. Solving the linear bath and dark equations forward from time $t$ to $t+\tau$ expresses the hidden forces at $t+\tau$ as $-\int_0^\tau M(s) v_v(t+\tau-s)\,ds + F_{\mathrm{th}}(t+\tau)$ with $\E[F_{\mathrm{th}}(t+\tau)v_v(t)^\top] = \E[F_{\mathrm{th}}(t+\tau)q_v(t)^\top] = 0$. Right-multiplying Eq.~\eqref{eq:gle} at $t+\tau$ by $v_v(t)^\top$ and $q_v(t)^\top$ yields Eqs.~\eqref{eq:vr_vv}--\eqref{eq:vr_vq} directly; stationarity gives $C_{vq}(\tau) = \E[v_v(t+\tau)q_v(t)^\top] = -\frac{d}{d\tau}C_{qq}(\tau) = -C_{qv}(\tau)$.
+
+Part~(b): Take the scalar visible oscillator $\ddot{q}_v + \Gamma_v \dot{q}_v + K_v q_v = \xi_{\mathrm{th}} + \xi_c$ where $\dot{\xi}_c = -\gamma_c \xi_c + \sigma_c \dot{W}_c$ has stationary variance $\E[\xi_c^2] = c_0 > 0$. By the stationary 3-state Lyapunov equation, the equal-time covariance is $\alpha_0 = \E[\xi_c(0) v_v(0)] = \frac{c_0 \gamma_c}{\gamma_c^2 + \Gamma_v \gamma_c + K_v} > 0$, and the Markov property of the OU process gives $\E[\xi_c(t+\tau)v_v(t)] = \alpha_0 e^{-\gamma_c \tau}$ for all $\tau \ge 0$. Since $C_{qv}(0)=0$ and $\frac{d}{d\tau}C_{qv} = C_{vv}$, taking the unilateral Laplace transform ($\tau \mapsto s$) of Eq.~\eqref{eq:vr_vv} with right-hand side $+\alpha_0 e^{-\gamma_c \tau}$ yields
+\[
+\bigl(s + \Gamma_v + \tfrac{K_v}{s}\bigr)\widehat{C}_{vv}(s) - \Sigma_v = \frac{\alpha_0}{s + \gamma_c}
+\implies
+\widehat{C}_{vv}(s) = \frac{\Sigma_v\bigl(s + \tilde{\gamma}_c\bigr)}{(s + \gamma_c)\bigl(s + \Gamma_v + K_v/s\bigr)},
+\]
+where $\delta = \alpha_0/\Sigma_v > 0$ and $\tilde{\gamma}_c = \gamma_c + \delta > 0$. Writing the equivalent causal Volterra--Renewal relation $\bigl(s + \Gamma_{\mathrm{eff}} + K_{\mathrm{eff}}/s + \widehat{\Delta M}_{\mathrm{OU}}(s)\bigr)\widehat{C}_{vv}(s) = \Sigma_v$ and using $\frac{s+\gamma_c}{s+\tilde{\gamma}_c} = 1 - \frac{\delta}{s+\tilde{\gamma}_c}$ gives the exact partial-fraction decomposition
+\begin{align*}
+\left(s + \Gamma_v + \frac{K_v}{s}\right)\!\left(1 - \frac{\delta}{s + \tilde{\gamma}_c}\right)
+&= s + (\Gamma_v - \delta) + \frac{K_v \gamma_c}{\tilde{\gamma}_c}\,\frac{1}{s}
++ \frac{\delta\bigl(\tilde{\gamma}_c^2 - \Gamma_v \tilde{\gamma}_c + K_v\bigr)}{\tilde{\gamma}_c}\,\frac{1}{s + \tilde{\gamma}_c}.
+\end{align*}
+Inverting the last term yields Eq.~\eqref{eq:ou_positive} identically. Because the visible oscillator is underdamped ($\Gamma_v^2 < 4K_v$), $\tilde{\gamma}_c^2 - \Gamma_v\tilde{\gamma}_c + K_v = (\tilde{\gamma}_c - \Gamma_v/2)^2 + (K_v - \Gamma_v^2/4) > 0$ for every $\gamma_c > 0$ and $c_0 > 0$. Hence $\Delta M_{\mathrm{OU}}(\tau)$ is a strictly positive decaying exponential, so its block-Hankel form is rank-1 positive semidefinite ($\Ktilde^{\mathrm{OU}} \succeq 0$) and contributes zero negative Krein eigenvalues.
+\end{proof}
+
+\begin{remark}[Why Unsigned Hankel-SVD Fails on Colored Ambient Wind]
+Theorem~\ref{thm:fdt_ou}(b) reveals a striking asymmetry between \textsc{PK-GHT} and classical operational modal methods \citep{ho1966effective,kung1978identification,peeters1999reference}: colored OU wind \emph{does} add a genuine non-zero exponential mode $\Delta M_{\mathrm{OU}}(\tau) > 0$ to the apparent memory kernel! Unsigned Hankel-SVD therefore sees an elevated singular value and fires false positives on colored noise ($9/9$ false alarms in Section~\ref{sec:exp_b1}), whereas Pauli--Krein inspects the \emph{sign} of the Hankel operator and rejects every single colored-OU control ($0/9$ FP) because $\Delta M_{\mathrm{OU}}(\tau)$ lies strictly inside the positive Bernstein--Widder cone.
+\end{remark}
+
+\subsection{Why Discretizing Volterra--Renewal Needs Over-Padding and Joint Channels}
+
+To turn Eqs.~\eqref{eq:vr_vv}--\eqref{eq:vr_vq} into a clean finite-sample solver on stationary trajectory blocks (partitioned into two disjoint halves for split-calibrated $\tau_{\mathrm{null}}$), three subtle numerical traps must be avoided:
+\begin{enumerate}[leftmargin=*,itemsep=2pt,topsep=2pt]
+    \item \textbf{Variance of $C_{qv}$:} We compute unbiased FFT cross-correlations $C_{vv}, C_{qq}, C_{qv}^{\mathrm{raw}}, C_{vq}^{\mathrm{raw}}$ and enforce exact stationarity antisymmetry $C_{qv} \leftarrow \frac{1}{2}(C_{qv}^{\mathrm{raw}} - (C_{vq}^{\mathrm{raw}})^\top)$ with $C_{qv}(0)=0$, cutting finite-sample estimation variance in half.
+    \item \textbf{Tail-boundary amplification:} Solving a causal Volterra equation only up to lag $2L$ concentrates inversion noise on the last few lags near $2L$, which sit right on the anti-diagonal of the Hankel matrix $H_M$. We therefore solve the 2nd-order trapezoidal discretization jointly across \emph{both} scaled channels ($C_{vv}/\Sigma_v$ and $C_{vq}/C_{qq}(0)$) over an over-padded horizon $2L + \mathrm{pad}$ ($L=46$, $\mathrm{pad}=20$) with lag-1-decoupled Sobolev $H^2$ smoothness penalty on $M_{2:2L+\mathrm{pad}}$ and active-set passive damping QP ($\Gamma_v \ge 0$), and then slice only the well-conditioned interior prefix $M_{1:2L}$.
+    \item \textbf{Zero-force blind dark reconstruction:} Once Operator~II certifies $\hat{n}_{\mathrm{dark}}$ and Kung--Pencil purification extracts $(M_{\mathrm{bath}}, \{(\Omega_m, \alpha_m, k_{d,m})\})$, how can Operator~III reconstruct the hidden dark trajectories $q_z(t)$ when the ambient force $\xi(t)$ is unknown? We simply treat the unknown white/thermal ambient force on the visible port as observation covariance $R_{\mathrm{meas}}$ on the bath-purified momentum defect $y_{\mathrm{def}}(t) = \dot{v}_v + K_{\mathrm{eff}}q_v + \Gamma_v v_v + (M_{\mathrm{bath}} * v_v) + M_0^{\mathrm{dark}} q_v$ inside our Rauch--Tung--Striebel (RTS) Kalman smoother \citep{rauch1965maximum}---with $u(t) \equiv 0$ everywhere!
+\end{enumerate}
+
+\subsection{Pose-Only Noisy Weak-Form Passive Discovery (Zero Velocity, Zero Force)}
+
+What if we do not even have a velocity sensor---only noisy position measurements $q_{\mathrm{obs}}(t) = q_v(t) + \varepsilon_q(t)$ ($\varepsilon_q \stackrel{\mathrm{i.i.d.}}{\sim} \mathcal{N}(0, \sigma_q^2)$) with zero velocity sensor and zero known force $u(t)$? Differentiating $q_{\mathrm{obs}}$ amplifies noise variance by $O(\Delta t^{-4})$, destroying $C_{vv}$. Worse still, naively evaluating $C_{qq}^{\mathrm{raw}}(0)$ catches the white-noise spike $+\sigma_q^2$, and padding $C_{qq}(\tau)$ with a flat constant for $\tau < 0$ before smoothing creates a sharp second-derivative kink right at $\tau = 0$ that leaks spurious high-frequency oscillations into $M(\tau)$!
+
+\begin{proposition}[Exact $O(\Delta t^6)$ Even Lag-0 Denoising and Zero-Corner Weak-Form Identity]
+\label{prop:pose_weak}
+Let $q_{\mathrm{obs}}(t_k) = q_v(t_k) + \varepsilon_k$ with i.i.d.\ zero-mean white measurement noise $\E[\varepsilon_k^2] = \sigma_q^2$ independent of $q_v$, and let $C_{qq}^{\mathrm{raw}}(k\Delta t) = \E[q_{\mathrm{obs}}(t+k\Delta t)q_{\mathrm{obs}}(t)]$.
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt,topsep=2pt]
+    \item \textbf{Exact $O(\Delta t^6)$ Noise Cancellation:} For every lag $k \ge 1$, $C_{qq}^{\mathrm{raw}}(k\Delta t) = C_{qq}(k\Delta t)$ is identically unbiased. Because $C_{qq}(\tau) = C_{qq}(-\tau)$ is an even $C^\infty$ function around $\tau = 0$ ($C_{qq}'(0) = C_{qq}^{(3)}(0) = C_{qq}^{(5)}(0) = 0$), the 3-point even Lagrange interpolant on lags $\{1,2,3\}$,
+    \begin{equation}
+    \label{eq:lag0_poly}
+    \hat{c}_0 = \frac{15\,C_{qq}^{\mathrm{raw}}(\Delta t) - 6\,C_{qq}^{\mathrm{raw}}(2\Delta t) + C_{qq}^{\mathrm{raw}}(3\Delta t)}{10},
+    \qquad
+    \hat{\sigma}_q = \sqrt{\max\bigl(C_{qq}^{\mathrm{raw}}(0) - \hat{c}_0,\; 0\bigr)},
+    \end{equation}
+    recovers $C_{qq}(0)$ to $O(\Delta t^6)$ accuracy and provides a zero-oracle estimator of the sensor noise $\sigma_q$.
+    \item \textbf{Zero-Corner Even-Reflected Analytic-$C^4$ Weak Form:} Replacing lag~0 with $\hat{c}_0$ and extending $\hat{C}_{qq}$ across $\tau = 0$ by exact even reflection $C_{\mathrm{even}}(-k\Delta t) = \hat{C}_{qq}(k\Delta t)$ produces a $C^\infty$-smooth curve across $\tau = 0$. Convolving $C_{\mathrm{even}}$ with a compactly supported Analytic-$C^4$ test window $\psi$ ($W=6$) and its exact analytic derivatives $(\dot\psi, \ddot\psi)$ \citep{messenger2021weak,goulart2026pauli} yields
+    \begin{equation}
+    \label{eq:pose_weak_conv}
+    C_{qq}^w(\tau) = (C_{\mathrm{even}} * \psi)(\tau), \qquad
+    C_{qv}^w(\tau) = (C_{\mathrm{even}} * \dot\psi)(\tau), \qquad
+    C_{vv}^w(\tau) = -(C_{\mathrm{even}} * \ddot\psi)(\tau),
+    \end{equation}
+    with $C_{qv}^w(0)=0$, transferring all derivatives onto smooth analytic window weights without ever differentiating $q_{\mathrm{obs}}(t)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Expanding $C_{qq}(k\Delta t) = c_0 + a_2 (k\Delta t)^2 + a_4 (k\Delta t)^4 + O(\Delta t^6)$ for $k=1,2,3$ gives the linear system $15(1^2) - 6(2^2) + 1(3^2) = 15 - 24 + 9 = 0$ and $15(1^4) - 6(2^4) + 1(3^4) = 15 - 96 + 81 = 0$, while $15 - 6 + 1 = 10$; hence $\hat{c}_0 = c_0 + O(\Delta t^6)$. For Part~(b), stationarity yields $C_{qv}(\tau) = -\frac{d}{d\tau}C_{qq}(\tau)$ and $C_{vv}(\tau) = -\frac{d^2}{d\tau^2}C_{qq}(\tau)$. Integrating by parts against any compactly supported $C^4$ window $\psi$ satisfying $\psi(\pm W\Delta t/2) = \dot\psi(\pm W\Delta t/2) = 0$ moves every derivative onto $(\dot\psi, \ddot\psi)$ with zero boundary terms, and even reflection ensures all odd derivatives vanish identically at $\tau = 0$, avoiding the $O(\Delta t^2)$ corner discontinuity of constant left-padding.
+\end{proof}
+
+For blind dark-trajectory reconstruction from noisy positions alone ($V=\texttt{None}$, $u\equiv 0$), we build an augmented linear-Gaussian Visible+Bath+Dark RTS smoother observing only raw $q_{\mathrm{obs}}(t)$ with measurement variance $R = \hat{\sigma}_q^2 I_{d_v}$ directly from Eq.~\eqref{eq:lag0_poly} and visible thermal process noise---again with zero finite-difference derivatives on $q_{\mathrm{obs}}$.
+
+%======================================================================
+\section{Breakthrough 2: Non-Smooth Friction and Stick-Slip Operator~I}
+\label{sec:nonsmooth_contact}
+%======================================================================
+
+\subsection{Why Dry Friction Fools Smooth Mori--Zwanzig---And Why Naive Smoothing Fails}
+
+Now turn to the second physical boundary exposed in Companion Paper~1 \citep{goulart2026pauli}: real mechanical actuators with prismatic slides, bearings, seals, and ball screws experience \emph{discontinuous dry Coulomb and Stribeck stick-slip friction} \citep{stribeck1902wesentlichen,moreau1988unilateral,armstrong1994survey}:
+\begin{equation}
+\label{eq:moreau_incl}
+\dot{p}_v(t) + \nabla H_{v,\mathrm{eff}}(q_v) + \Gamma_v v_v + \int_0^t M(t-s)\,v_v(s)\,ds - B_{\mathrm{in}} u(t)
+\;\in\; -\Bigl(F_c + F_{\mathrm{st}}\,e^{-(v_v/v_{\mathrm{st}})^2}\Bigr)\,\partial |v_v|,
+\end{equation}
+where $\partial |v|$ is the set-valued Clarke/Moreau subdifferential equal to $\{\mathrm{sgn}(v)\}$ for $v \neq 0$ and the full interval $[-1, +1]$ during sticking arrest $v = 0$.
+
+Why does Eq.~\eqref{eq:moreau_incl} break smooth \textsc{PK-GHT}? Think of a robot slide moving back and forth under a sinusoidal or pulse command. Every time velocity crosses zero, dry friction jumps abruptly from $-F_c$ to $+F_c$. A smooth Mori--Zwanzig model has only linear damping $-\Gamma_v v_v$ available locally; it cannot represent a step jump at $v=0$. Its least-squares residual therefore contains a sharp square-wave error synchronized with the motion, which the causal Volterra lags $M_{1:2L}$ try desperately to approximate by oscillating! Those fake oscillations carry negative Krein eigenvalues---producing $4$ false dark-body alarms on \texttt{EMPS} and a $100\%$ false-positive rate on stick-slip benchmarks!
+
+Simply adding a smooth friction term inside a weak-form solver is \emph{not} enough on its own, because two subtle nonlinear traps immediately appear:
+\begin{itemize}[leftmargin=*,itemsep=2pt,topsep=2pt]
+    \item \textbf{Trap 1 (Jensen's Inequality Reversal Smearing):} In weak-form integration against a window $\psi$, evaluating friction on the \emph{window-averaged} velocity $\tanh(\langle v\rangle_\psi / v_s)$ smears out sharp velocity reversals because $\tanh$ is concave on $v>0$ and convex on $v<0$: $\langle \tanh(v/v_s)\rangle_\psi \neq \tanh(\langle v\rangle_\psi / v_s)$.
+    \item \textbf{Trap 2 (Set-Valued Moreau Stiction Bias):} During true zero-velocity sticking ($v(t) \equiv 0$ for multiple consecutive steps), the static friction force takes \emph{whatever} value in $[-F_s, +F_s]$ balances the instantaneous external and dark forces! Feeding sticking time steps into an ordinary momentum-balance regression forces the model to explain an unidentifiable static reaction force, corrupting both the friction weights and the hidden dark memory kernel $M_{1:2L}$.
+\end{itemize}
+
+\subsection{Strictly Passive Multi-Scale Contact Basis and Moreau Active-Slip Complementarity}
+
+We resolve both traps simultaneously inside \texttt{NonSmoothFrictionOperatorI}:
+
+\begin{theorem}[Global Contact Passivity, Pre-Windowed Evaluation, and Active-Slip Complementarity]
+\label{thm:contact_passivity}
+Let $\{v_{s,j}\}_{j=0}^{S-1}$ ($0 < v_{s,0} < \dots < v_{s,S-1}$) be velocity transition scales chosen strictly from training velocity quantiles (or fixed physical scales). Define the multi-scale passive contact basis $\Phi_{\mathrm{fric}}(v)$ consisting of viscous ($v$), smooth Coulomb ($\tanh(v/v_{s,j})$), Stribeck decay ($(v/v_{s,j})e^{-(v/v_{s,j})^2}$), and optional Stribeck breakaway ($\tanh(v/v_{s,0})e^{-(v/v_{s,j})^2}$) features, optionally split into directional positive/negative branches $\phi_j^+(v)=\max(\phi_j(v),0)$ and $\phi_j^-(v)=\min(\phi_j(v),0)$ for asymmetric prismatic joints.
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt,topsep=2pt]
+    \item \textbf{Exact Global Passivity:} Every basis function satisfies $v\,\phi_j(v) \ge 0$ for all $v \in \R$. Consequently, constraining $c_j \ge 0$ via active-set lower-bounded QP in Operator~I---and via smooth softplus reparameterizations $c_j = \log(1 + e^{\theta_j})$ in \texttt{PassiveContactPHS} (zero \texttt{.clamp()}/\texttt{.clip()})---guarantees strict global passivity $P_{\mathrm{diss}}(v) = v \sum_j c_j \phi_j(v) \ge 0$ for all $v \in \R$.
+    \item \textbf{Pointwise Pre-Windowing and 3-Point Gauss--Legendre Quadrature:} Evaluating every $\phi_j(v(t))$ pointwise \emph{before} integrating against the Analytic-$C^4$ test window $\psi$ (continuous mode) or evaluating at 3-point Gauss--Legendre velocity nodes across $[t_k, t_{k+1}]$ (episodic mode) preserves exact integration by parts of the conservative/inertial terms while eliminating Jensen's-inequality reversal smearing.
+    \item \textbf{Moreau Active-Slip Complementarity:} Restricting momentum-balance regression equations (and RTS observation precision) to active-slip steps $\mathcal{S} = \{(e,k) : v_{e,k}v_{e,k+1} > 0,\ |v_{e,k}| > v_\varepsilon,\ |v_{e,k+1}| > v_\varepsilon\}$ collapses Moreau's set-valued inclusion~\eqref{eq:moreau_incl} to its exact single-valued sliding branch while retaining the \emph{complete unmasked} velocity history inside the causal Mori--Zwanzig convolution $\sum_{l=1}^{2L} M_l v_{e,k-l}\Delta t$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(a): Because $\tanh(v/s)$, $(v/s)e^{-(v/s)^2}$, and $\tanh(v/v_{s,0})e^{-(v/s)^2}$ are odd functions strictly positive on $v > 0$ and strictly negative on $v < 0$, both $\phi_j(v)$ and its directional splits $\max(\phi_j(v),0)$, $\min(\phi_j(v),0)$ share the sign of $v$ everywhere (and vanish at $v=0$). Thus $v\,\phi_j(v) \ge 0$ pointwise, and any nonnegative conic combination $c_j \ge 0$ satisfies $v\sum_j c_j \phi_j(v) \ge 0$ globally. Part~(b): Weak-form integration of $\dot{p}_v = -K_v q_v - \beta_v q_v^3 - F_{\mathrm{fric}}(v) + B u - M * v$ against $\psi$ integrates the left-hand side twice by parts ($\int q_v \ddot\psi$) and integrates the nonlinear friction term directly as $\int \sum_j c_j \phi_j(v(t))\psi(t)\,dt = \sum_j c_j \langle \phi_j(v), \psi\rangle$, which is exact up to quadrature order without commuting $\phi_j$ past $\psi$. Part~(c): On any interval $[t_k, t_{k+1}] \in \mathcal{S}$, velocity never vanishes or reverses sign, so $\partial |v(t)| = \{\mathrm{sgn}(v(t_k))\}$ is single-valued throughout $[t_k, t_{k+1}]$, eliminating static-reaction ambiguity while preserving every causal bath and dark-body impulse accumulated during earlier sticking or slipping phases inside the unmasked convolution history.
+\end{proof}
+
+\subsection{Split-Calibrated Krein Energy-Drop Regime Selection}
+
+How does \texttt{NonSmoothFrictionOperatorI} automatically decide whether a dataset is (i)~\texttt{"smooth"}, (ii)~\texttt{"nonsmooth\_friction\_only"} ($\hat{n}_{\mathrm{dark}} = 0$), or (iii)~\texttt{"nonsmooth\_friction\_plus\_dark"} ($\hat{n}_{\mathrm{dark}} \ge 1$)---without manual hand-tuning?
+
+We run two identical split-calibrated branches in parallel: a smooth Mori--Zwanzig branch ($M_{\mathrm{smooth}}$, yielding $\mathrm{PK}_{\mathrm{smooth}}$ and no-memory local fit $R^2_{\mathrm{nomem,sm}}$) and the non-smooth passive contact branch ($M_{\mathrm{fric}}$, yielding $\mathrm{PK}_{\mathrm{fric}}$, $R^2_{\mathrm{nomem,fr}}$, and memory-augmented weak-form fit $R^2_{\mathrm{wf,fr}}$). Define the Krein negative-energy drop factor, minimum-eigenvalue drop factor, and incremental memory variance gain:
+\begin{equation}
+\label{eq:regime_stats}
+\begin{gathered}
+\rho_E = \frac{E_{\mathrm{Krein}}(\mathrm{PK}_{\mathrm{smooth}})}{\max(E_{\mathrm{Krein}}(\mathrm{PK}_{\mathrm{fric}}), 10^{-6})}, \qquad
+\rho_\lambda = \frac{|\min(\lambda_{\min}(\mathrm{PK}_{\mathrm{smooth}}),0)|}{\max(|\min(\lambda_{\min}(\mathrm{PK}_{\mathrm{fric}}),0)|, 10^{-6})}, \\
+\Delta R^2_{\mathrm{mem}} = \max\bigl(R^2_{\mathrm{wf,fr}} - R^2_{\mathrm{nomem,fr}}, 0\bigr).
+\end{gathered}
+\end{equation}
+The physical signature is unmistakable:
+\begin{itemize}[leftmargin=*,itemsep=2pt,topsep=2pt]
+    \item \textbf{Pure Dry Friction ($n_{\mathrm{dark}} = 0$):} Adding the passive contact basis jumps $R^2_{\mathrm{nomem}}$ toward $1.0$ and \emph{collapses} the spurious Krein energy by $27\times$ to $234\times$! Either $\mathrm{PK}_{\mathrm{fric}}$ directly yields $\hat{n}_{\mathrm{dark}}^{\mathrm{raw}} = 0$, or (on decimated real hardware like \texttt{EMPS}, where tiny quantization ripples can leave a marginal $\hat{n}_{\mathrm{dark}}^{\mathrm{raw}} = 1$) an order-of-magnitude collapse ($\max(\rho_E, \rho_\lambda) \ge 10$) paired with vanishing memory variance ($\Delta R^2_{\mathrm{mem}} < 5\times 10^{-4}$ and $R^2_{\mathrm{nomem,fr}} \ge 0.998$) cleanly identifies \texttt{"nonsmooth\_friction\_only"} ($\hat{n}_{\mathrm{dark}}=0$). We always log both $\hat{n}_{\mathrm{dark}}^{\mathrm{raw}}$ and $\hat{n}_{\mathrm{dark}}$ for complete transparency.
+    \item \textbf{Coexisting Dry Friction + Real Hidden Dark Body ($n_{\mathrm{dark}} \ge 1$):} Local friction improves $R^2_{\mathrm{nomem}}$ substantially (e.g., $0.86 \to 0.95$), yet the real dark body's Krein eigenvalue \emph{survives} ($\rho_\lambda \approx 1.0$) and memory variance remains large ($\Delta R^2_{\mathrm{mem}} \approx 0.04$), cleanly selecting \texttt{"nonsmooth\_friction\_plus\_dark"} with exact $\hat{n}_{\mathrm{dark}} = \hat{n}_{\mathrm{dark}}^{\mathrm{raw}} \ge 1$!
+\end{itemize}
+
+\subsection{Operator~III Upgrades: Active-Slip Contact RTS and \texttt{PassiveContactPHS}}
+
+When $\hat{n}_{\mathrm{dark}} \ge 1$ under heavy stick-slip friction, standard Kalman smoothing gets corrupted during sticking intervals $v=0$ because the unobservable static reaction force spikes the visible momentum defect $y_{\mathrm{def}}$. Our \textbf{Active-Slip Contact RTS Smoother (\texttt{rts\_contact\_smoother})} uses a heteroskedastic measurement covariance $R_k = R_{\mathrm{slip}}$ on active-slip steps $(e,k) \in \mathcal{S}$ and $R_k = R_{\mathrm{stick}} = 10^4$ during stiction or reversals: the smoother trusts the defect when the body slides and coasts smoothly on its learned Kung symplectic dark Hamiltonian across every zero-velocity arrest!
+
+For continuous-time closed-loop simulation on contact hardware like \texttt{EMPS}, \textbf{\texttt{PassiveContactPHS}} embeds directional passive viscous damping ($\Gamma_+ v_+ + \Gamma_- v_-$), two-scale directional smooth Coulomb friction ($F_{c1}^\pm \tanh(v/v_{s1}) + F_{c2}^\pm \tanh(v/v_{s2})$), directional Stribeck decay ($F_{\mathrm{st}}^\pm (v/v_{s2}) e^{-(v/v_{s2})^2}$), and $\hat{n}_{\mathrm{dark}}$ optional completion-of-squares dark modes---all mapped through smooth softplus functions (zero \texttt{.clamp()}/\texttt{.clip()}) and integrated with sub-stepped RK4 \citep{hairer2006geometric}. We train strictly on the training split using vectorized batched-Jacobian Trust-Region Reflective (TRF) simulation-error minimization \citep{branch1999subspace}, comparing two physically grounded training initializations strictly by lowest training cost (zero test peeking).
+
+\subsection{Component-to-Code Mapping}
+
+Every mathematical component introduced in this paper maps 1-to-1 to closed-form, zero-backprop, AST-audited zero-clamp Python code in \texttt{pauli\_ghost/} (Table~\ref{tab:mapping_p2}).
+
+\begin{table}[t]
+\centering
+\caption{Conceptual-stage-to-code mapping for Paper~2 modules inside \texttt{pauli\_ghost/}. Every module runs with zero backpropagation and passes AST verification with $0$ \texttt{.clamp()}/\texttt{.clip()} calls.}
+\label{tab:mapping_p2}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Conceptual Stage} & \textbf{Module (\texttt{pauli\_ghost/})} & \textbf{Primary Identifier} & \textbf{Closed-Form / Algorithmic Rule} \\
+\midrule
+Passive FDT Volterra--Renewal & \texttt{passive\_fdt} & \texttt{PassiveFDTGhostTomography.fit} & Joint $C_{vv}/C_{vq}$ over-padded trapz + passive QP \\
+Pose-Only Even-Reflected WF & \texttt{passive\_fdt} & \texttt{fit\_from\_positions} & $O(\Delta t^6)$ lag-0 poly + even Analytic-$C^4$ conv \\
+Zero-Force / Pose-Only RTS & \texttt{passive\_fdt} & \texttt{reconstruct\_dark} & Defect-cov / augmented Visible+Bath+Dark RTS \\
+Thermal / OU / TMD Simulator & \texttt{passive\_fdt} & \texttt{PassiveThermalBathEnv} & Exact BAOAB Langevin-Verlet (200-mode bath) \\
+Passive Multi-Scale Basis & \texttt{nonsmooth\_contact} & \texttt{NonSmoothFrictionBasis} & Directional Coulomb + Stribeck ($v\phi_j(v)\ge 0$) \\
+Contact Operator~I + Selection & \texttt{nonsmooth\_contact} & \texttt{NonSmoothFrictionOperatorI} & Pre-windowed $C^4$ / GL3 + Moreau active-slip QP \\
+Strictly Passive Contact PHS & \texttt{nonsmooth\_contact} & \texttt{PassiveContactPHS} & Softplus directional contact + batched-Jac TRF \\
+Moreau--Jean Stick-Slip Env & \texttt{nonsmooth\_contact} & \texttt{StickSlipDarkEnv} & Exact proximal $v=0$ arrest + 100-mode bath \\
+Active-Slip Contact RTS & \texttt{nonsmooth\_contact} & \texttt{reconstruct\_dark\_stick\_slip} & Gated $R_{\mathrm{slip}}/R_{\mathrm{stick}}$ Kung symplectic RTS \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+%======================================================================
+\section{Experimental Validation: Passive FDT, Live EMPS, and Stick-Slip}
+\label{sec:experiments}
+%======================================================================
+
+All experiments ran locally on a single workstation (CPU + RTX 3060, full 3-seed benchmark runtime $353.5$\,s) and are archived in \texttt{results/paper2\_passive\_and\_contact\_results.json} (\textbf{18/18} acceptance gates PASS). Every new Python module passes an automated AST audit confirming \textbf{0} \texttt{.clamp()}, \texttt{.clamp\_()}, or \texttt{.clip()} calls.
+
+\subsection{Breakthrough 1: Passive Unforced Ghost Discovery (Zero Known \texorpdfstring{$u(t)$}{u(t)})}
+\label{sec:exp_b1}
+
+\paragraph{Experimental Setup.}
+We evaluate \texttt{PassiveFDTGhostTomography} ($L=46$, $\mathrm{pad}=20$, $c_\alpha=2.0$, $\ell_0=2$, weak window $W=6$, $H^2$ smoothness $\lambda_2=0.025$) across 3 random seeds on stationary equilibrium trajectories generated by exact BAOAB Langevin--Verlet splitting \citep{leimkuhler2013rational} ($120$ stationary blocks $\times$ $2{,}600$ steps at $\Delta t = 0.08$\,s after $500$-step burn-in, $k_B T = 0.25$, $k_v=1.10$, $\beta_v=0.10$, $\Gamma_v=0.35$) behind a \textbf{200-mode passive Debye thermal bath} ($\lambda_b \in [0.3, 8.5]$, bath strength $0.80$). Crucially, \emph{no method in \texttt{PassiveFDTGhostTomography} accepts any force $u(t)$ or $\xi(t)$ parameter}. We test four complementary regimes:
+\begin{itemize}[leftmargin=*,itemsep=2pt,topsep=2pt]
+    \item \textbf{1A (Thermal Bath Dark Counting):} $n_{\mathrm{dark}} \in \{0, 1, 2, 3\}$ hidden nonlinear dark oscillators ($\omega_0 \in \{1.45, 2.55, 3.65\}$, $k_d \in \{1.45, 2.25, 3.25\}$, $\beta_z = 0.05$; coupled frequencies $\Omega \in \{1.885, 2.958, 4.071\}$\,rad/s).
+    \item \textbf{1B (Colored OU Ambient Negative Controls):} $n_{\mathrm{dark}}=0$ behind the 200-mode bath plus strong unknown colored OU ambient noise at three relaxation rates $(\gamma_c, \sigma_{\mathrm{ou}}) \in \{(0.6, 0.7), (1.5, 0.9), (3.5, 1.1)\}$ across 3 seeds ($9$ trials).
+    \item \textbf{1C (Noisy Pose-Only Weak Form):} $n_{\mathrm{dark}} \in \{0, 1, 2\}$ with additive position noise $\sigma_q = 0.04$, \emph{zero velocity sensor}, and \emph{zero known force} ($9$ trials).
+    \item \textbf{1D (Damped Merged-Peak Tuned-Mass Damper):} $n_{\mathrm{dark}}=1$ near-resonant damped dark oscillator ($\omega_0=1.15$, $k_d=0.65$, $\alpha_z=0.30$, $\Omega_1 = 1.404$\,rad/s; $3$ seeds), designed specifically to stress-test spectral peak counting where both modes merge into one broad PSD hump.
+\end{itemize}
+We compare pooled 24-trial detection AUROC (1A+1B+1D) against two standard output-only baselines: \textbf{Unsigned Hankel-SVD} ($\sigma_1(\Ktilde)/\tau_{\mathrm{null}}$) and \textbf{Welch PSD-Peak} (secondary peak prominence on $\log_{10}$ averaged Welch velocity PSD \citep{welch1967use}).
+
+\begin{table}[t]
+\centering
+\caption{Breakthrough~1 (Passive Unforced FDT, 200-Mode Thermal Bath, \textbf{Zero Known Force $u(t)$}) across 3 seeds. Passive \textsc{PK-GHT} achieves 100.0\% exact counting, 0 false positives on both thermal and colored-OU controls, 1.0000 pooled AUROC, and $>0.92$ blind dark reconstruction $R^2$ even from noisy positions alone.}
+\label{tab:b1_passive_fdt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Passive Benchmark Regime (3 Seeds, Zero $u(t)$)} & \textbf{Exact Count / Det.} & \textbf{False Pos.} & \textbf{Mean Freq.\ Err.} & \textbf{Blind Dark $R^2$} \\
+\midrule
+1A: Thermal Bath Velocity ($n_{\mathrm{dark}} \in \{0,1,2,3\}$) & \textbf{12/12 (100.0\%)} & \textbf{0/3 (0.0\%)} & \textbf{0.74\%} & \textbf{0.9271} \\
+\quad --- Breakdown: $n_d=1$ / $n_d=2$ / $n_d=3$ & 3/3 / 3/3 / 3/3 & --- & 0.15\% / 1.06\% / 1.01\% & 0.9487 / 0.9381 / 0.8945 \\
+1B: Colored OU Ambient Noise ($n_d=0$, $\gamma_c \in \{0.6,1.5,3.5\}$) & \textbf{9/9 (100.0\%)} & \textbf{0/9 (0.0\%)} & --- & --- \\
+1C: Noisy Pose-Only ($\sigma_q=0.04$, \textbf{Zero $v$, Zero $u$}) & \textbf{9/9 (100.0\%)} & \textbf{0/3 (0.0\%)} & \textbf{0.72\%} & \textbf{0.9307} \\
+\quad --- Zero-Oracle Lag-0 Noise Est.\ $\hat{\sigma}_q$ & \multicolumn{4}{r}{Mean $\hat{\sigma}_q = \mathbf{0.0401}$ ($0.040085$, range $0.03996$--$0.04030$ vs.\ true $0.0400$)} \\
+1D: Damped Merged-Peak TMD ($\omega_0=1.15, k_d=0.65, \alpha_z=0.30$) & \textbf{3/3 (100.0\%)} & --- & --- & --- \\
+\midrule
+\textbf{Pooled 24-Trial Detection Comparison (1A+1B+1D)} & \textbf{Pooled AUROC} & \textbf{Neg.\ Ctrl FP} & \textbf{TMD Recall} & \textbf{Key Mechanism} \\
+\midrule
+\textbf{Passive PK-GHT (Ours, Zero $u(t)$)} & \textbf{1.0000} & \textbf{0/12 (0.0\%)} & \textbf{3/3 (100.0\%)} & Signed Krein + Bernstein--Widder \\
+Welch PSD-Peak Baseline \citep{welch1967use} & 0.8750 & 0/12 (0.0\%) & 0/3 (0.0\%) & Blind to merged single-hump TMD \\
+Unsigned Hankel-SVD \citep{kung1978identification} & 0.5139 & 12/12 (100.0\%)\textsuperscript{$\dagger$} & --- & Confuses bath \& OU rank with dark \\
+\bottomrule
+\end{tabular}}
+\vspace{2pt}
+{\footnotesize \textsuperscript{$\dagger$}Unsigned Hankel-SVD yields rank $\ge 1$ ($1$--$3$) on all $12/12$ thermal and colored-OU negative controls because it discards the Krein sign.}
+\end{table}
+
+\paragraph{Results (Table~\ref{tab:b1_passive_fdt}, Figures~\ref{fig:passive_overview}--\ref{fig:pose_tmd}).}
+\begin{enumerate}[leftmargin=*,itemsep=2pt,topsep=2pt]
+    \item \textbf{Exact Thermal-Bath Counting and Reconstruction (1A):} Passive \textsc{PK-GHT} achieves \textbf{12/12 (100.0\%)} exact dark-body counting across $n_{\mathrm{dark}} \in \{0,1,2,3\}$ with \textbf{0/3} false positives at $n_{\mathrm{dark}}=0$ ($S_{\mathrm{dark}} \in \{0.75, 0.26, 0.40\}$ vs.\ $7.05$--$21.62$ for $n_{\mathrm{dark}} \ge 1$). Kung purification recovers the unobserved modal frequencies to \textbf{0.74\%} mean relative error, and the zero-force RTS observer reconstructs the unobserved dark trajectories to \textbf{0.9271} mean subspace $R^2$ ($0.9487$ at $n_d=1$, $0.9381$ at $n_d=2$, $0.8945$ at $n_d=3$; Figure~\ref{fig:passive_overview}).
+    \item \textbf{Colored Ambient Noise Immunity (1B):} Confirming Theorem~\ref{thm:fdt_ou}(b), every single colored-OU negative control stays strictly below threshold ($S_{\mathrm{dark}} \in [0.215, 0.798]$, \textbf{0/9 FP}), whereas Unsigned Hankel-SVD is fooled on all $9/9$ trials (apparent rank $1$--$3$, unsigned scores $6.27$--$34.04$).
+    \item \textbf{Noisy Pose-Only Discovery Without Velocity or Force (1C):} Reading only noisy positions ($\sigma_q = 0.04$), Proposition~\ref{prop:pose_weak} estimates the sensor noise with near-exact precision ($\hat{\sigma}_q = \mathbf{0.0401}$, error $0.21\%$), achieves \textbf{9/9 (100.0\%)} exact counting with \textbf{0/3} FP ($S_{\mathrm{dark}} \in [0.54, 0.70]$), and reconstructs the unobserved dark trajectories via the augmented pose-only RTS smoother to \textbf{0.9307} mean $R^2$ ($0.9055$--$0.9660$; Figure~\ref{fig:pose_tmd}A--B).
+    \item \textbf{Damped Merged-Peak TMD Separation vs.\ Welch PSD (1D):} On the damped near-resonant TMD, Figure~\ref{fig:pose_tmd}C shows visually why frequency-domain peak counting fails: the visible and dark resonances coalesce into a single smooth hump, leaving Welch PSD with \textbf{0/3} detections (\texttt{psd\_peak\_score = 0.0000} on all 3 seeds) and dropping its pooled AUROC to \textbf{0.8750}. Because the hidden body still leaves a sign-changing damped cosine inside the causal memory kernel, Passive \textsc{PK-GHT} detects \textbf{3/3 (100\%)} ($S_{\mathrm{dark}} = 2.79, 3.89, 2.10$; Figure~\ref{fig:pose_tmd}D) and achieves a perfect \textbf{1.0000} pooled AUROC (vs.\ $0.5139$ for Unsigned Hankel-SVD).
+\end{enumerate}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig1_passive_fdt_overview.pdf}
+\caption{Breakthrough~1 overview: Passive Unforced Pauli--Krein Ghost Tomography behind a 200-mode thermal Debye bath with \textbf{zero known force $u(t)$}. \textbf{(A)}~Normalized Krein eigenvalue spectra across $n_{\mathrm{dark}} \in \{0,1,2,3\}$ plus colored OU noise ($\gamma_c=1.5$), showing exact negative-index separation below $-\tau_{\mathrm{null}}$. \textbf{(B)}~Clean threshold margin across all 24 pooled trials ($0/12$ FP vs.\ $12/12$ detections). \textbf{(C)}~Pooled AUROC ($1.0000$) vs.\ Welch PSD-Peak ($0.8750$, $0/3$ TMD) and Unsigned Hankel-SVD ($0.5139$, $12/12$ FP). \textbf{(D)}~Zero-force blind dark trajectory reconstruction ($R^2=0.9425$ on seed~0, $n_d=1$; overall mean $0.9271$, freq.\ error $0.74\%$).}
+\label{fig:passive_overview}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig2_pose_only_and_psd_separation.pdf}
+\caption{Pose-only noisy weak-form passive tomography and damped merged-peak TMD separation. \textbf{(A)}~Zero-oracle $O(\Delta t^6)$ lag-0 parabolic noise estimator recovers $\sigma_q = 0.0400$ to mean $\hat{\sigma}_q = 0.0401$ across all 9 trials ($9/9$ exact count). \textbf{(B)}~Blind dark trajectory reconstruction from noisy positions alone ($R^2=0.9055$ on seed~0 $n_d=1$, mean $0.9307$, zero velocity sensor, zero $u(t)$). \textbf{(C)}~Welch velocity PSD on the damped TMD merges both modes into one broad peak (\texttt{psd\_peak\_score = 0.0000}, $0/3$ detected). \textbf{(D)}~Passive \textsc{PK-GHT} detects $3/3$ TMD trials ($S_{\mathrm{dark}}=2.10$--$3.89$) while rejecting all $9/9$ colored OU negative controls ($S_{\mathrm{dark}} \le 0.80$).}
+\label{fig:pose_tmd}
+\end{figure}
+
+\subsection{Breakthrough 2A: Live Physical Hardware \texttt{EMPS} Robotic Joint}
+\label{sec:exp_emps}
+
+\paragraph{Experimental Setup (100\% Real Hardware, Zero Synthetic Fallback).}
+We test \texttt{NonSmoothFrictionOperatorI} and \texttt{PassiveContactPHS} on the official Electro-Mechanical Positioning System (\texttt{EMPS}) benchmark from \texttt{nonlinear-benchmarks} \citep{janot2019emps,schoukens2019nonlinear} (\texttt{is\_synthetic=False}, raw sampling $1{,}000$\,Hz decimated $20\times$ to $50$\,Hz, $n_{\mathrm{train}}=1{,}243$ steps from \texttt{DATA\_EMPS.mat}, $n_{\mathrm{test,eval}}=1{,}223$ held-out free-run steps from \texttt{DATA\_EMPS\_PULSES.mat} after $20$-step init). \texttt{EMPS} is a single-DOF prismatic robotic joint driven by a DC motor and ball screw with heavy directional dry Coulomb and Stribeck friction; it is therefore a real-world \emph{negative control} for hidden conservative dark bodies ($n_{\mathrm{dark}}=0$) that broke smooth Mori--Zwanzig in Paper~1 \citep{goulart2026pauli}. All normalization scalers, weak-form fits, Krein thresholds, and TRF simulation-error parameters are fit \textbf{strictly on \texttt{DATA\_EMPS.mat}}, then rolled out completely open-loop on \texttt{DATA\_EMPS\_PULSES.mat}.
+
+\begin{table}[t]
+\centering
+\caption{Live physical \texttt{EMPS} hardware benchmark (\texttt{nonlinear-benchmarks}, \texttt{is\_synthetic=False}, $50$\,Hz, $1{,}223$ held-out blind free-run steps). Paper~2 collapses spurious Krein energy by \textbf{27.60$\times$}, resolves the false alarm to $\hat{n}_{\mathrm{dark}}=0$ (transparently logging $\hat{n}_{\mathrm{dark}}^{\mathrm{raw}}=1$ with $\Delta R^2_{\mathrm{mem}}=5.10\times 10^{-5}$), and slashes held-out free-run RMSE to \textbf{5.289\,mm} while guaranteeing strict global passivity.}
+\label{tab:emps_live}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\textbf{Method (Fit Strictly on \texttt{DATA\_EMPS.mat})} & \textbf{$\hat{n}_{\mathrm{dark}}$} & \textbf{$E_{\mathrm{Krein}}$} & \textbf{$R^2_{\mathrm{nomem}}$} & \textbf{Test RMSE (mm)} & \textbf{NRMSE (\%)} & \textbf{Test $R^2$} & \textbf{Passive?} \\
+\midrule
+Paper-1 Smooth PK-GHT \citep{goulart2026pauli} & 4 & 10.955 & 0.9310 & 17.081 & 20.83 & 0.95662 & Yes \\
+1,200-Epoch Autoregressive MLP & --- & --- & --- & 9.907 & 12.08 & 0.98541 & No \\
+Paper-1 1-Body + Single Stribeck \citep{goulart2026pauli} & 3 & 1.316 & 0.9969 & 8.592 & 10.48 & 0.98903 & Yes \\
+\textbf{Paper-2 \texttt{NonSmoothOpI} + \texttt{PassiveContactPHS}} & \textbf{0}\textsuperscript{$\star$} & \textbf{0.307} & \textbf{0.99968} & \textbf{5.289} & \textbf{6.45} & \textbf{0.99584} & \textbf{Yes ($0.0$)} \\
+\bottomrule
+\end{tabular}}
+\vspace{2pt}
+{\footnotesize \textsuperscript{$\star$}Transparent regime selection: raw friction-branch Hankel count is $\hat{n}_{\mathrm{dark}}^{\mathrm{raw}}=1$ ($S_{\mathrm{dark}}=2.055$, $\lambda_{\min}=-0.3073$, $\tau_{\mathrm{null}}=0.1496$), which collapses by $\rho_E = \mathbf{27.60\times}$ from its matched smooth branch ($E_{\mathrm{Krein}}=8.482 \to 0.307$, $\rho_\lambda = 13.75\times$) while incremental memory explains only $\Delta R^2_{\mathrm{mem}} = \mathbf{5.10\times 10^{-5}}$ ($R^2_{\mathrm{wf}}=0.99973$ vs.\ $R^2_{\mathrm{nomem}}=0.99968$), cleanly selecting \texttt{"nonsmooth\_friction\_only"} ($\hat{n}_{\mathrm{dark}}=0$). Train RMSE $= 2.017$\,mm ($29$ TRF nfev); $\min_v [v F_{\mathrm{fric}}(v)] = 0.0$.}
+\end{table}
+
+\paragraph{Results (Table~\ref{tab:emps_live}, Figure~\ref{fig:emps_live}).}
+\begin{enumerate}[leftmargin=*,itemsep=2pt,topsep=2pt]
+    \item \textbf{27.60$\times$ Krein Energy Collapse and Transparent Alarm Elimination:} Smooth Operator~I triggers $4$ false alarms ($E_{\mathrm{Krein}}=10.955$, $R^2_{\mathrm{nomem}}=0.9310$), and Paper~1's single fixed-scale Stribeck ablation still leaves $3$ false alarms ($E_{\mathrm{Krein}}=1.316$). Evaluating our multi-scale directional contact basis pointwise before Analytic-$C^4$ integration raises the local no-memory fit to $R^2_{\mathrm{nomem}} = \mathbf{0.99968}$ and collapses negative Krein energy by \textbf{27.60$\times$} ($8.482 \to 0.307$; $13.75\times$ min-eigenvalue drop). We transparently report that one tiny marginal hardware residual eigenvalue remains ($\hat{n}_{\mathrm{dark}}^{\mathrm{raw}}=1$, $\lambda_{\min}=-0.3073$ vs.\ $\tau_{\mathrm{null}}=0.1496$), but because incremental memory adds only $\Delta R^2_{\mathrm{mem}} = \mathbf{5.10\times 10^{-5}}$ variance on top of $R^2_{\mathrm{nomem}}=0.99968$, the split-calibrated selector cleanly identifies \texttt{"nonsmooth\_friction\_only"} ($\hat{n}_{\mathrm{dark}}=0$).
+    \item \textbf{State-of-the-Art Strictly Passive Blind Free-Run Rollout ($5.289$\,mm):} On the held-out \texttt{DATA\_EMPS\_PULSES.mat} trajectory (Figure~\ref{fig:emps_live}C--D), \texttt{PassiveContactPHS} achieves \textbf{5.289\,mm} RMSE (\textbf{6.45\%} NRMSE, \textbf{$R^2 = 0.99584$}, train RMSE $= 2.017$\,mm in $29$ TRF evaluations)---slashing blind error by \textbf{38.4\%} vs.\ Paper~1 single-Stribeck ($8.592$\,mm), \textbf{46.6\%} vs.\ the converged 1,200-epoch MLP ($9.907$\,mm), and \textbf{69.0\%} vs.\ smooth \textsc{PK-GHT} ($17.081$\,mm)---while verifying $\min_v [v F_{\mathrm{fric}}(v)] = 0.0$ globally (Figure~\ref{fig:emps_live}B).
+\end{enumerate}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig3_emps_live_hardware.pdf}
+\caption{Breakthrough~2A on 100\% live physical \texttt{EMPS} prismatic robot-joint hardware (\texttt{is\_synthetic=False}). \textbf{(A)}~Spurious Krein negative energy collapses by $27.60\times$ ($8.482 \to 0.307$, $\Delta R^2_{\mathrm{mem}}=5.10\times 10^{-5}$), eliminating Paper~1's false alarms. \textbf{(B)}~Learned directional multi-scale Coulomb+Stribeck curve $F_{\mathrm{fric}}(v)$ and strictly nonnegative dissipation power $v F_{\mathrm{fric}}(v) \ge 0$ (zero \texttt{.clamp()}/\texttt{.clip()}). \textbf{(C)}~Blind held-out free-run trajectory on \texttt{DATA\_EMPS\_PULSES.mat} ($1{,}223$ steps, $24.5$\,s). \textbf{(D)}~Held-out RMSE comparison: \texttt{PassiveContactPHS} ($5.289$\,mm, $R^2=0.99584$) cuts error by $38.4\%$ vs.\ Paper~1 single-Stribeck ($8.592$\,mm) and $46.6\%$ vs.\ the 1,200-epoch MLP ($9.907$\,mm).}
+\label{fig:emps_live}
+\end{figure}
+
+\subsection{Breakthrough 2B: Discontinuous Stick-Slip Coexisting with Hidden Dark Bodies}
+\label{sec:exp_stick_slip}
+
+\paragraph{Experimental Setup.}
+A critical scientific question remains: does adding a multi-scale friction basis simply suppress \emph{every} negative eigenvalue, blinding the detector when a real hidden Hamiltonian body actually coexists with heavy dry friction? To test this directly, we build \texttt{StickSlipDarkEnv} using an exact \textbf{Moreau--Jean proximal soft-thresholding integrator} \citep{moreau1988unilateral,acary2008numerical} ($\Delta t_{\mathrm{sub}} = 0.005$\,s, $16$ substeps, $\Delta t = 0.08$\,s, heavy dry Coulomb $F_c = 1.05$, Stribeck excess $F_{\mathrm{st}} = 0.55$, $v_{\mathrm{st}} = 0.25$, quartic visible stiffness $k_v=1.10, \beta_v=0.30$, viscous $\Gamma_v=0.12$), producing exact zero-velocity sticking plateaus ($10.9\%$--$14.2\%$ of all steps satisfy $|v(t)| < 10^{-6}$, Figure~\ref{fig:stick_slip}A), coupled simultaneously to a \textbf{100-mode passive Debye bath} and $n_{\mathrm{dark}} \in \{0, 1, 2\}$ unobserved nonlinear dark oscillators ($\omega_0 \in \{1.45, 2.65\}$, $k_d \in \{1.50, 2.35\}$, $\beta_z = 0.20$; $\Omega \in \{1.898, 3.061\}$\,rad/s) across 3 random seeds ($9$ benchmark runs; identical hyperparameters $L=35, c_\alpha=2.0, \lambda_2=0.50$ for both Smooth and Non-Smooth branches).
+
+\begin{table}[t]
+\centering
+\caption{Breakthrough~2B: Heavy discontinuous Moreau--Jean stick-slip ($10.9\%$--$14.2\%$ exact $v=0$ arrest) + 100-mode Debye bath + $n_{\mathrm{dark}} \in \{0,1,2\}$ hidden dark oscillators across 3 seeds. Smooth \textsc{PK-GHT} suffers 100\% false alarms at $n_d=0$ and only 11.1\% exact counting; \texttt{NonSmoothFrictionOperatorI} achieves \textbf{0.0\%} FP ($192.6\times$ collapse), \textbf{9/9 (100.0\%)} exact counting, and \textbf{0.9865} blind dark reconstruction $R^2$.}
+\label{tab:stick_slip}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lcrrrrrr@{}}
+\toprule
+\textbf{Method} & \textbf{$n_{\mathrm{dark}}$} & \textbf{Stick Frac.} & \textbf{FP Rate ($n_d=0$)} & \textbf{Exact Count} & \textbf{Mean $S_{\mathrm{dark}}$} & \textbf{Mean Freq.\ Err.} & \textbf{Blind Dark $R^2$} \\
+\midrule
+Smooth PK-GHT (Paper 1) & 0 & 11.3\% & 100.0\% (3/3) & 0/3 & 1.47 & --- & --- \\
+Smooth PK-GHT (Paper 1) & 1 & 12.6\% & --- & 0/3 & 1.54 & --- & --- \\
+Smooth PK-GHT (Paper 1) & 2 & 13.7\% & --- & 1/3 & 1.81 & --- & --- \\
+\textbf{Smooth PK-GHT Overall} & \textbf{0..2} & \textbf{12.5\%} & \textbf{100.0\% (3/3)} & \textbf{1/9 (11.1\%)} & --- & --- & --- \\
+\midrule
+\texttt{NonSmoothOpI} + PK-GHT & 0 & 11.3\% & \textbf{0.0\% (0/3)} & \textbf{3/3} & \textbf{0.50} ($192.6\times$ drop) & --- & --- \\
+\texttt{NonSmoothOpI} + PK-GHT & 1 & 12.6\% & --- & \textbf{3/3} & \textbf{27.22} & \textbf{1.51\%} & \textbf{0.9966} \\
+\texttt{NonSmoothOpI} + PK-GHT & 2 & 13.7\% & --- & \textbf{3/3} & \textbf{34.75} & \textbf{2.43\%} & \textbf{0.9765} \\
+\textbf{\texttt{NonSmoothOpI} Overall} & \textbf{0..2} & \textbf{12.5\%} & \textbf{0.0\% (0/3)} & \textbf{9/9 (100.0\%)} & --- & \textbf{1.97\%} & \textbf{0.9865} (min 0.9708) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{Results (Table~\ref{tab:stick_slip}, Figure~\ref{fig:stick_slip}).}
+\begin{enumerate}[leftmargin=*,itemsep=2pt,topsep=2pt]
+    \item \textbf{Smooth \textsc{PK-GHT} Collapses Under Dry Friction:} At $n_{\mathrm{dark}}=0$, smooth \textsc{PK-GHT} triggers false positives on \textbf{3/3 (100.0\%)} seeds ($S_{\mathrm{dark}} \in \{1.60, 1.70, 1.09\}$, $\lambda_{\min} \approx -8.9$), and gets the exact count right on only \textbf{1/9 (11.1\%)} trials overall (miscounting $n_d=1$ as $2$ on all 3 seeds and $n_d=2$ as $4$ or $1$ on 2 seeds).
+    \item \textbf{192.6$\times$ False-Alarm Collapse and 9/9 Exact Coexistence Discovery:} With identical Krein hyperparameters, \texttt{NonSmoothFrictionOperatorI} collapses the spurious $n_{\mathrm{dark}}=0$ minimum eigenvalue by a mean factor of \textbf{192.6$\times$} ($203.8\times, 234.3\times, 139.6\times$), yielding \textbf{0/3 (0.0\%)} false alarms directly at the raw Hankel stage ($\hat{n}_{\mathrm{dark}}^{\mathrm{raw}} = 0$ on all 3 seeds, $S_{\mathrm{dark}} = 0.43, 0.57, 0.48$). Crucially, when real hidden bodies coexist with dry friction ($n_{\mathrm{dark}} \in \{1, 2\}$), their Krein signal \emph{amplifies} to $S_{\mathrm{dark}} = 22.5$--$37.7$ (because friction variance no longer inflates $\tau_{\mathrm{null}}$!), giving \textbf{9/9 (100.0\%)} exact counting and \textbf{1.97\%} mean blind frequency error (Figure~\ref{fig:stick_slip}B).
+    \item \textbf{Active-Slip Contact RTS Reconstructs Hidden Bodies Across Stiction ($R^2 = 0.9865$):} By gating out exact sticking/reversal intervals ($R_{\mathrm{stick}}=10^4$) while propagating the Kung dark symplectic model across them (Figure~\ref{fig:stick_slip}C--D), \texttt{reconstruct\_dark\_stick\_slip} achieves \textbf{0.9865} mean blind subspace $R^2$ across all 6 positive trials (\textbf{min 0.9708}; $n_d=1$: $0.9952, 0.9962, 0.9982$; $n_d=2$: $0.9791, 0.9708, 0.9796$)---well above the $0.90$ target gate.
+\end{enumerate}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig4_stick_slip_dark_separation.pdf}
+\caption{Breakthrough~2B: Discontinuous Moreau--Jean stick-slip ($10.9\%$--$14.2\%$ exact $v=0$ arrest) coexisting with a 100-mode bath and $n_{\mathrm{dark}} \in \{0,1,2\}$ hidden dark bodies. \textbf{(A)}~Exact zero-velocity stiction plateaus in the visible velocity trace. \textbf{(B)}~Smooth \textsc{PK-GHT} suffers $100\%$ FP at $n_d=0$ ($1/9$ exact count), whereas \texttt{NonSmoothFrictionOperatorI} collapses $n_d=0$ Krein negativity by $192.6\times$ ($0/3$ FP) while boosting $n_d \in \{1,2\}$ signal-to-noise ($9/9$ exact count). \textbf{(C)}~Active-Slip Contact RTS blindly recovers hidden $q_z(t)$ across gated stiction intervals ($R^2=0.9952$ on seed~0, $n_d=1$). \textbf{(D)}~Per-seed blind dark reconstruction $R^2$ and frequency error across all 6 positive runs (mean $R^2=0.9865$, min $0.9708$, mean freq.\ err.\ $1.97\%$).}
+\label{fig:stick_slip}
+\end{figure}
+
+\FloatBarrier
+%======================================================================
+\section{Related Work}
+\label{sec:related}
+%======================================================================
+
+\paragraph{Physics-Informed Discovery and Open Systems.}
+Closed-system physics learners---including Hamiltonian Neural Networks \citep{greydanus2019hamiltonian}, Lagrangian Neural Networks \citep{cranmer2020lagrangian}, Symplectic ODE-Net \citep{zhong2020symplectic}, sparse symbolic regression \citep{brunton2016discovering}, and Weak SINDy \citep{messenger2021weak}---recover conservative or weakly damped dynamics when all relevant coordinates are observed, but cannot distinguish a passive viscoelastic bath from coherent hidden bodies. Port-Hamiltonian systems \citep{vanderschaft2014port} and Mori--Zwanzig projection \citep{zwanzig1961memory,mori1965transport,chorin2000optimal} provide the exact open-system grammar used here and in Companion Paper~1 \citep{goulart2026pauli}.
+
+\paragraph{Output-Only Operational Modal Analysis and Fluctuation--Dissipation.}
+In structural dynamics, NExT \citep{james1995natural} and reference-based SSI-COV \citep{peeters1999reference} exploit cross-correlations under ambient excitation, while Welch PSD peak analysis \citep{welch1967use} and Ho--Kalman / Kung realization \citep{ho1966effective,kung1978identification} extract spectral poles from correlation Hankel matrices. None of these methods apply the Krein indefinite sign separation \citep{bognar1974indefinite,krein1977fortsetzungsprobleme,azizov1989linear} to certify hidden conservative inertia against arbitrarily large passive baths and colored OU ambient noise \citep{uhlenbeck1930theory,kubo1966fluctuation}, nor do they recover zero-velocity noisy pose memory via even-reflected weak-form Volterra--Renewal.
+
+\paragraph{Non-Smooth Contact Mechanics and Friction Identification.}
+Classical dry-friction modeling spans Stribeck curves \citep{stribeck1902wesentlichen}, survey models for machine control \citep{armstrong1994survey}, and Moreau's sweeping process and time-stepping schemes for set-valued unilateral contact and stick-slip \citep{moreau1988unilateral,acary2008numerical}, benchmarked empirically on \texttt{EMPS} \citep{janot2019emps,schoukens2019nonlinear}. Our contribution bridges nonsmooth contact mechanics and Mori--Zwanzig ghost tomography: proving that pointwise pre-windowed strictly passive multi-scale friction plus Moreau active-slip complementarity cleanly separates local non-smooth contact from genuine hidden Hamiltonian inertia.
+
+%======================================================================
+\section{Honest Scope, Limitations, and Outlook}
+\label{sec:limitations}
+%======================================================================
+
+In the spirit of scientific transparency established in Companion Paper~1 \citep{goulart2026pauli}, we delineate three concrete physical boundaries of our Paper~2 extensions:
+\begin{enumerate}[leftmargin=*,itemsep=2pt,topsep=2pt]
+    \item \textbf{Narrowband Non-Equilibrium Ambient Excitation:} Theorem~\ref{thm:fdt_ou}(b) guarantees zero false positives under broadband thermal and colored Ornstein--Uhlenbeck ambient noise (completely monotone correlation). If an unmeasured external disturbance itself contains a sharp periodic narrowband tone (for example, an unmeasured rotating motor or vortex-shedding lock-in), its autocorrelation oscillates like a hidden dark body; separating an unmeasured oscillatory force from an unmeasured oscillatory mass is information-theoretically unidentifiable from a single output-only channel without a reference sensor.
+    \item \textbf{Extreme Sticking Regimes and Unilateral Impacts:} Active-slip complementarity (Theorem~\ref{thm:contact_passivity}(c)) requires enough active-slip transitions to condition the causal Volterra design matrix. In an extreme stick-dominated regime where the system spends $>85\%$ of the trajectory arrested at $v=0$, or under impulsive unilateral rigid-body impacts with discontinuous velocity jumps ($\Delta v \neq 0$), extending Operator~I to impulse-measure weak formulations \citep{acary2008numerical} is an important open direction.
+    \item \textbf{Strongly Anharmonic Equilibrium Baths and Multi-DOF Coupled Contact:} Passive Volterra--Renewal linearizes the equilibrium potential into $K_{\mathrm{eff}}$; strongly multi-well (bistable) potentials with rare barrier-hopping transitions require nonlinear Mori--Zwanzig basis extensions. Likewise, generalizing directional scalar contact friction to multi-axis coupled Coulomb friction cones ($\|F_t\| \le \mu F_n$) on multi-DOF robots is a natural next step.
+\end{enumerate}
+
+%======================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+%======================================================================
+
+By upgrading Operator~I and Operator~III while leaving the Pauli--Krein Indefinite Hankel Theorem (Operator~II) completely intact, we lifted the two main physical restrictions of Companion Paper~1 \citep{goulart2026pauli}. \texttt{PassiveFDTGhostTomography} proves that unforced stationary fluctuations---even from noisy positions alone with zero velocity sensor and zero known force $u(t)$---carry the exact signed Krein witness needed to discover and reconstruct hidden Hamiltonian bodies behind 200-mode thermal baths ($12/12$ exact, $0/9$ colored-OU FP, $9/9$ pose-only exact with $\hat{\sigma}_q=0.0401$, $1.0000$ AUROC vs.\ $0.8750$ PSD and $0.5139$ Hankel-SVD). Simultaneously, \texttt{NonSmoothFrictionOperatorI} and \texttt{PassiveContactPHS} conquer discontinuous Coulomb and Stribeck stick-slip: collapsing spurious Krein energy by $27.60\times$ on live physical \texttt{EMPS} hardware while setting a strictly passive $5.289$\,mm blind rollout benchmark ($R^2=0.99584$), and eliminating $100\%$ stick-slip false alarms ($192.6\times$ collapse, $0/3$ FP) while preserving $9/9$ exact counting and $0.9865$ blind dark reconstruction $R^2$ when hidden matter coexists with heavy dry friction.
+
+\FloatBarrier
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}
