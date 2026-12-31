@@ -1,11 +1,11 @@
 # Pauli–Krein Ghost Tomography (`PK-GHT`)
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25806018.svg)](https://doi.org/10.5281/zenodo.25806018) [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+[![Paper 1 DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25806018.svg)](https://doi.org/10.5281/zenodo.25806018) [![Paper 2 DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25838137.svg)](https://doi.org/10.5281/zenodo.25838137) [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
 A zero-backpropagation spectral operator library for discovering, counting, reconstructing, and forecasting **unobserved Hamiltonian bodies** ("dark" degrees of freedom with zero direct sensors or camera pixels) solely from apparent conservation-law defects on visible coordinates, uniting two standalone companion research manuscripts in one shared library:
 
 1. **Paper 1 (v1.0.0) — Active-Probing, Occluded Vision, Catalyst Switches, & Live Physical Hardware:** Exact `sinc`-Volterra and Doubly-Integrated Weak-Form Operator I, Pauli–Krein Indefinite Hankel Operator II (Bernstein–Widder bath cone), Kung–Pencil + RTS Symplectic Observer + `CoupledDarkSincPHS` Operator III, frozen `DINOv2` 2D/3D MuJoCo zero-pixel occluded video, non-Abelian $`S_4/S_5`$ catalyst switches, and four live physical hardware streams (`Silverbox`, `CED`, `F-16 GVT`, `EMPS`).
-2. **Paper 2 (Companion Preprint, Zenodo DOI pending) — Passive Unforced Fluctuation–Dissipation & Non-Smooth Contact Mechanics:** Removes both Paper-1 structural boundaries via two closed-form, zero-clamp Operator I extensions feeding unchanged Operator II: `PassiveFDTGhostTomography` (zero known force $u(t)\equiv 0$, noisy pose-only weak-form discovery, proved colored Ornstein–Uhlenbeck ambient positivity $`\widetilde{\mathcal{K}}_{\mathrm{HK}}^{\mathrm{OU}} \succeq 0`$) and `NonSmoothFrictionOperatorI` + `PassiveContactPHS` (pointwise pre-windowed multi-scale directional Coulomb/Stribeck basis $v \phi_j(v) \ge 0$, Moreau active-slip complementarity, `27.60x` Krein energy collapse and `5.289 mm` blind RMSE on live `EMPS` hardware, and `0/3` FP + `9/9` exact counting under discontinuous Moreau–Jean stick-slip).
+2. **Paper 2 (v1.0.0) — Passive Unforced Fluctuation–Dissipation & Non-Smooth Contact Mechanics:** Removes both Paper-1 structural boundaries via two closed-form, zero-clamp Operator I extensions feeding unchanged Operator II: `PassiveFDTGhostTomography` (zero known force $u(t)\equiv 0$, noisy pose-only weak-form discovery, proved colored Ornstein–Uhlenbeck ambient positivity $`\widetilde{\mathcal{K}}_{\mathrm{HK}}^{\mathrm{OU}} \succeq 0`$) and `NonSmoothFrictionOperatorI` + `PassiveContactPHS` (pointwise pre-windowed multi-scale directional Coulomb/Stribeck basis $v \phi_j(v) \ge 0$, Moreau active-slip complementarity, `27.60x` Krein energy collapse and `5.289 mm` blind RMSE on live `EMPS` hardware, and `0/3` FP + `9/9` exact counting under discontinuous Moreau–Jean stick-slip).
 
 > Inspired by Wolfgang Pauli's 1930 deduction of the neutrino: when energy vanishes from the coordinates you can observe, how do you distinguish irreversible thermal dissipation (a 500-mode passive bath), colored ambient wind, or discontinuous dry friction from a coherent hidden partner that stores mechanical energy and hands it back?
 
@@ -16,7 +16,7 @@ A zero-backpropagation spectral operator library for discovering, counting, reco
 
 Optional modules extend the core pipeline to **raw 224×224 RGB video** with frozen `facebook/dinov2-small` features (`visual_dark_matter.py`, `mujoco_occluded.py` — zero pixel backprop, zero masks, bit-exact `0/0/0`-pixel occlusion) and to **hidden non-Abelian $`S_4/S_5`$ catalyst-switched dark Hamiltonians** (`catalyst_crucible.py`).
 
-See the [Zenodo Preprint for Paper 1 (v1.0.0)](https://doi.org/10.5281/zenodo.25806018) (Concept DOI: [`10.5281/zenodo.25806017`](https://doi.org/10.5281/zenodo.25806017)) and the companion Paper 2 preprint ([`paper2/main.pdf`](paper2/main.pdf), [`PAPER2.md`](PAPER2.md), [`paper2/main.tex`](paper2/main.tex)) for full derivations, proofs, figures, and verification scripts.
+See the [Zenodo Preprint for Paper 1 (v1.0.0)](https://doi.org/10.5281/zenodo.25806018) (Concept DOI: [`10.5281/zenodo.25806017`](https://doi.org/10.5281/zenodo.25806017)) and the [Zenodo Preprint for Paper 2 (v1.0.0)](https://doi.org/10.5281/zenodo.25838137) (Concept DOI: [`10.5281/zenodo.25838136`](https://doi.org/10.5281/zenodo.25838136); [`paper2/main.pdf`](paper2/main.pdf), [`PAPER2.md`](PAPER2.md), [`paper2/main.tex`](paper2/main.tex)) for full derivations, proofs, figures, and verification scripts.
 
 ---
 
@@ -25,7 +25,7 @@ See the [Zenodo Preprint for Paper 1 (v1.0.0)](https://doi.org/10.5281/zenodo.25
 | Preprint | Zenodo DOI | Manuscript | Readable Mirror | LaTeX / BibTeX | Automated Verification |
 |---|---|---|---|---|---|
 | **Preprint 1:** *Pauli–Krein Ghost Tomography: Spectral Discovery and Symplectic Reconstruction of Unobserved Hamiltonian Bodies from Visible Conservation Defects* | [v1.0.0 (`10.5281/zenodo.25806018`)](https://doi.org/10.5281/zenodo.25806018) · [Concept](https://doi.org/10.5281/zenodo.25806017) | [`paper/main.pdf`](paper/main.pdf) | [`PAPER.md`](PAPER.md) | [`main.tex`](paper/main.tex) · [`references.bib`](paper/references.bib) | `234/234` JSON checks (`verify_paper_numbers.py`) |
-| **Preprint 2:** *Pauli–Krein Ghost Tomography Without Forcing or Smoothness: Fluctuation–Dissipation Discovery and Non-Smooth Contact Mechanics* | *Zenodo DOI pending* | [`paper2/main.pdf`](paper2/main.pdf) | [`PAPER2.md`](PAPER2.md) | [`main.tex`](paper2/main.tex) · [`references.bib`](paper2/references.bib) | `380/380` JSON checks (`verify_paper2_numbers.py`) |
+| **Preprint 2:** *Pauli–Krein Ghost Tomography Without Forcing or Smoothness: Fluctuation–Dissipation Discovery and Non-Smooth Contact Mechanics* | [v1.0.0 (`10.5281/zenodo.25838137`)](https://doi.org/10.5281/zenodo.25838137) · [Concept](https://doi.org/10.5281/zenodo.25838136) | [`paper2/main.pdf`](paper2/main.pdf) | [`PAPER2.md`](PAPER2.md) | [`main.tex`](paper2/main.tex) · [`references.bib`](paper2/references.bib) | `380/380` JSON checks (`verify_paper2_numbers.py`) |
 
 ---
 
@@ -248,7 +248,7 @@ pauli-ghost-tomography/
 ├── experiments/                    # Reproducible benchmark runners (Paper 1 & Paper 2 suites)
 ├── results/                        # Archived JSON benchmark logs (Paper 1 & Paper 2)
 ├── paper/                          # Paper 1 (v1.0.0): main.tex, main.pdf, references.bib, figures/
-├── paper2/                         # Paper 2: main.tex, main.pdf, main.bbl, references.bib, arXiv tarball, figures/
+├── paper2/                         # Paper 2 (v1.0.0): main.tex, main.pdf, main.bbl, references.bib, arXiv tarball, figures/
 ├── scripts/                        # Figure generators & automated manuscript verifiers (234 + 380 checks)
 ├── tests/                          # 21 offline CPU smoke & invariant tests (Paper 1 & Paper 2)
 ├── PAPER.md                        # Readable Markdown mirror of Paper 1
@@ -282,16 +282,23 @@ If you use this code or either manuscript in your research, please cite the rele
 }
 ```
 
-### Paper 2 — Passive FDT & Non-Smooth Contact Mechanics (Zenodo DOI pending)
+### Paper 2 — Passive FDT & Non-Smooth Contact Mechanics (Zenodo Preprint v1.0.0)
+
+> Goulart, T. M. R. (2026). Pauli–Krein Ghost Tomography Without Forcing or Smoothness: Fluctuation–Dissipation Discovery and Non-Smooth Contact Mechanics (Version 1.0.0). Zenodo. https://doi.org/10.5281/zenodo.25838137
+
+* **Version DOI (v1.0.0):** [`10.5281/zenodo.25838137`](https://doi.org/10.5281/zenodo.25838137)
+* **Concept DOI (all versions):** [`10.5281/zenodo.25838136`](https://doi.org/10.5281/zenodo.25838136)
 
 ```bibtex
 @misc{goulart2026paulikreinpassive,
-  title  = {Pauli--Krein Ghost Tomography Without Forcing or Smoothness: Fluctuation--Dissipation Discovery and Non-Smooth Contact Mechanics},
-  author = {Goulart, Thiago Maceno Rocha},
-  year   = {2026},
-  month  = dec,
-  note   = {Companion preprint; Zenodo DOI pending},
-  url    = {https://github.com/Tuafo/pauli-ghost-tomography}
+  title     = {Pauli--Krein Ghost Tomography Without Forcing or Smoothness: Fluctuation--Dissipation Discovery and Non-Smooth Contact Mechanics},
+  author    = {Goulart, Thiago Maceno Rocha},
+  year      = {2026},
+  month     = dec,
+  publisher = {Zenodo},
+  version   = {1.0.0},
+  doi       = {10.5281/zenodo.25838137},
+  url       = {https://doi.org/10.5281/zenodo.25838137}
 }
 ```
 

@@ -2,7 +2,8 @@
 
 **Author:** Thiago Maceno Rocha Goulart ([ORCID: 0009-0003-1050-2012](https://orcid.org/0009-0003-1050-2012))  
 **Repository:** [https://github.com/Tuafo/pauli-ghost-tomography](https://github.com/Tuafo/pauli-ghost-tomography)  
-**Companion Paper 1 (v1.0.0):** [https://doi.org/10.5281/zenodo.25806018](https://doi.org/10.5281/zenodo.25806018) (Concept DOI: `10.5281/zenodo.25806017`)  
+**Zenodo Preprint (v1.0.0):** [https://doi.org/10.5281/zenodo.25838137](https://doi.org/10.5281/zenodo.25838137) (Concept DOI: [`10.5281/zenodo.25838136`](https://doi.org/10.5281/zenodo.25838136))  
+**Companion Paper 1 (v1.0.0):** [https://doi.org/10.5281/zenodo.25806018](https://doi.org/10.5281/zenodo.25806018) (Concept DOI: [`10.5281/zenodo.25806017`](https://doi.org/10.5281/zenodo.25806017))  
 **Date:** December 2026
 
 > **Readable Markdown Mirror of [`paper2/main.tex`](paper2/main.tex)** (Bibliography: [`paper2/references.bib`](paper2/references.bib) -- 34 web-verified citations; Archived Live JSON Log: [`results/paper2_passive_and_contact_results.json`](results/paper2_passive_and_contact_results.json) -- 18/18 acceptance gates PASS).
